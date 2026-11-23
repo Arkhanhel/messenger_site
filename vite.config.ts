@@ -13,6 +13,7 @@ const BLOG_SLUGS = readdirSync(fileURLToPath(new URL('./src/content/blog', impor
    They are served via the host's SPA fallback and redirect on the client.
    NOTE: vite-react-ssg passes paths WITHOUT a leading slash. */
 const REDIRECT_PATHS = new Set([
+  'donate',
   'privacy',
   'terms',
   'about-us',

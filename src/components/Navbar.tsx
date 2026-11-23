@@ -20,7 +20,6 @@ export default function Navbar() {
     { label: t('nav.download'),        to: '/download' },
     { label: t('nav.about'),           to: '/about'    },
     { label: t('nav.help'),            to: '/help'     },
-    { label: t('footer.links.donate'), to: '/donate'   },
   ]
 
   useEffect(() => {

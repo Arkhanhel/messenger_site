@@ -92,7 +92,6 @@ export const routes: RouteRecord[] = [
       { path: 'help',                lazy: () => import('./pages/Help').then(m => ({ Component: m.default })) },
       { path: 'support',             lazy: () => import('./pages/Support').then(m => ({ Component: m.default })) },
       { path: 'contact',             lazy: () => import('./pages/Contact').then(m => ({ Component: m.default })) },
-      { path: 'donate',              lazy: () => import('./pages/Donate').then(m => ({ Component: m.default })) },
       { path: 'delete-account',      lazy: () => import('./pages/DeleteAccount').then(m => ({ Component: m.default })) },
       { path: 'blog',                lazy: () => import('./pages/BlogIndex').then(m => ({ Component: m.default })) },
       { path: 'blog/:slug',          lazy: () => import('./pages/BlogPost').then(m => ({ Component: m.default })) },
@@ -115,6 +114,8 @@ export const routes: RouteRecord[] = [
       { path: 'secretly-huawei-app-gallery', Component: () => <Redirect to="/download" /> },
       { path: 'support-1',                Component: () => <Redirect to="/support" /> },
       { path: '-3',                       Component: () => <Redirect to="/delete-account" /> },
+      /* Пожертвования выключены до подключения Donorbox к счёту компании (Paysera). */
+      { path: 'donate',                   Component: () => <Redirect to="/" /> },
 
       { path: '*',                   lazy: () => import('./pages/NotFound').then(m => ({ Component: m.default })) },
     ],

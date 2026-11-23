@@ -13,7 +13,6 @@ const PRODUCT_LINKS = [
 const COMPANY_LINKS = [
   { label: 'About Us',  to: '/about'   },
   { label: 'For Teams', to: '/teams'   },
-  { label: 'Donate',    to: '/donate'  },
   { label: 'Contact',   to: '/contact' },
 ]
 
