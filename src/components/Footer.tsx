@@ -132,6 +132,7 @@ export default function Footer() {
             <Link to="/privacy-policy"   className="footer__legal-link">Privacy Policy</Link>
             <Link to="/terms-of-service" className="footer__legal-link">Terms of Service</Link>
             <Link to="/dpa"              className="footer__legal-link">DPA</Link>
+            <Link to="/child-safety"     className="footer__legal-link">Child Safety</Link>
             <Link to="/verify"           className="footer__legal-link">Verify a build</Link>
           </div>
         </div>

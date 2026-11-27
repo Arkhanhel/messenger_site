@@ -101,6 +101,8 @@ export const routes: RouteRecord[] = [
       { path: 'privacy-policy',      lazy: () => import('./pages/Privacy').then(m => ({ Component: m.default })) },
       { path: 'terms-of-service',    lazy: () => import('./pages/Terms').then(m => ({ Component: m.default })) },
       { path: 'dpa',                 lazy: () => import('./pages/Dpa').then(m => ({ Component: m.default })) },
+      /* Google Play Child Safety Standards — ссылка указана в Play Console. */
+      { path: 'child-safety',        lazy: () => import('./pages/ChildSafety').then(m => ({ Component: m.default })) },
 
       /* ── Backward-compatible redirects from legacy / short slugs.
            Excluded from pre-rendering (see vite.config ssgOptions);

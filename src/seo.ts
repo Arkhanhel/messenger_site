@@ -55,6 +55,11 @@ export const SEO_BY_PATH: Record<string, SeoEntry> = {
     description:
       'Our GDPR Article 28 agreement for organisations: what we process, the sub-processors, security measures, breach notification and deletion — written around the fact that end-to-end encryption means we cannot read message content.',
   },
+  '/child-safety': {
+    title: 'Child Safety Standards — Secretly',
+    description:
+      'Secretly: Secure Messenger strictly prohibits child sexual abuse and exploitation (CSAE) and CSAM. How to report, what we do with reports, and our child safety point of contact.',
+  },
   '/verify': {
     title: 'Verify a Secretly Build — Checksums & Reproducing',
     description:

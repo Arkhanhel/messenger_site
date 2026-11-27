@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useReveal } from '../hooks/useReveal'
 
@@ -189,6 +190,10 @@ export default function Terms() {
               <li>We may not be able to review message content</li>
               <li>Actions may depend on available metadata and evidence</li>
             </ul>
+            <p>
+              Child sexual abuse and exploitation are strictly prohibited. See our{' '}
+              <Link to="/child-safety">Child Safety Standards</Link>.
+            </p>
 
             <h2>8. Notifications, Calls, and Availability</h2>
             <p>Delivery depends on:</p>
