@@ -36,7 +36,7 @@ export default function Support() {
           <div style={{ maxWidth: 760, display: 'flex', flexDirection: 'column', gap: 12 }}>
             {topics.map((tp, i) => (
               <div key={i} className={`reveal reveal-delay-${i + 1}`} style={{ padding: '24px 28px', background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)' }}>
-                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 16, fontWeight: 600, marginBottom: 10 }}>{tp.title}</h3>
+                <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 10 }}>{tp.title}</h3>
                 <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.7 }}>{tp.body}</p>
               </div>
             ))}
@@ -49,7 +49,7 @@ export default function Support() {
         <div className="container">
           <div className="reveal" style={{ maxWidth: 820, padding: '40px 48px', background: 'var(--bg-elevated)', border: '1px solid var(--accent-border)', borderRadius: 'var(--r-xl)' }}>
             <p className="section-label" style={{ marginBottom: 16 }}>{t('supportPage.legacyLabel')}</p>
-            <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: 22, marginBottom: 16, letterSpacing: '-0.02em' }}>
+            <h3 style={{ fontWeight: 700, fontSize: 22, marginBottom: 16, letterSpacing: '-0.02em' }}>
               {t('supportPage.legacyTitle')}
             </h3>
             <p style={{ fontSize: 15, color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: 16 }}>
@@ -76,17 +76,17 @@ export default function Support() {
           </h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 24 }}>
             <div className="reveal reveal-delay-1" style={{ padding: '28px 28px', background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 'var(--r-xl)' }}>
-              <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{channels[0]?.title}</h3>
+              <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{channels[0]?.title}</h3>
               <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: 12 }}>{channels[0]?.body}</p>
               <a href={`mailto:${SITE.supportEmail}`} style={{ color: 'var(--accent)', fontSize: 14 }}>{SITE.supportEmail}</a>
             </div>
             <div className="reveal reveal-delay-2" style={{ padding: '28px 28px', background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 'var(--r-xl)' }}>
-              <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{channels[1]?.title}</h3>
+              <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{channels[1]?.title}</h3>
               <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: 12 }}>{channels[1]?.body}</p>
               <a href="mailto:security@secretlyapp.com" style={{ color: 'var(--accent)', fontSize: 14 }}>security@secretlyapp.com</a>
             </div>
             <div className="reveal reveal-delay-3" style={{ padding: '28px 28px', background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 'var(--r-xl)' }}>
-              <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{channels[2]?.title}</h3>
+              <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 8 }}>{channels[2]?.title}</h3>
               <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.6, marginBottom: 12 }}>{channels[2]?.body}</p>
               <Link to="/contact" style={{ color: 'var(--accent)', fontSize: 14 }}>{t('supportPage.openForm')} →</Link>
             </div>

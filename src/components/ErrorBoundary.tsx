@@ -34,7 +34,7 @@ export default class ErrorBoundary extends Component<Props, State> {
       }}>
         <img src="/icons/monitor.png" alt="" width={56} height={56}
           style={{ opacity: 0.4, filter: 'brightness(0) invert(1)' }} />
-        <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 28, letterSpacing: '-0.03em' }}>
+        <h2 style={{ fontSize: 28, letterSpacing: '-0.03em' }}>
           Something went wrong
         </h2>
         <p style={{ color: 'var(--text-secondary)', maxWidth: 400, fontSize: 15 }}>

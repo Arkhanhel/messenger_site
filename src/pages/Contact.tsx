@@ -95,7 +95,7 @@ export default function Contact() {
     borderRadius: 'var(--r-sm)',
     color: 'var(--text-primary)',
     fontSize: 15,
-    fontFamily: 'Inter, sans-serif',
+    fontFamily: 'inherit',
     outline: 'none',
     width: '100%',
     transition: 'border-color 0.2s',
@@ -138,7 +138,7 @@ export default function Contact() {
                       <p style={{ fontSize: 12, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 4 }}>
                         {c.label}
                       </p>
-                      <p style={{ fontSize: 15, fontFamily: "'Space Grotesk', sans-serif", fontWeight: 500 }}>
+                      <p style={{ fontSize: 15, fontWeight: 500 }}>
                         {c.value}
                       </p>
                     </div>

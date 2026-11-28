@@ -2,6 +2,7 @@ import i18n from 'i18next'
 import { initReactI18next } from 'react-i18next'
 
 import en from './locales/en'
+import uk from './locales/uk'
 import ru from './locales/ru'
 import es from './locales/es'
 import fr from './locales/fr'
@@ -14,6 +15,7 @@ import it from './locales/it'
 
 export const LANGUAGES = [
   { code: 'en', label: 'English',    flag: '🇬🇧' },
+  { code: 'uk', label: 'Українська', flag: '🇺🇦' },
   { code: 'ru', label: 'Русский',    flag: '🇷🇺' },
   { code: 'es', label: 'Español',    flag: '🇪🇸' },
   { code: 'fr', label: 'Français',   flag: '🇫🇷' },
@@ -42,7 +44,7 @@ export function detectPreferredLanguage(): string {
 i18n
   .use(initReactI18next)
   .init({
-    resources: { en: { t: en }, ru: { t: ru }, es: { t: es }, fr: { t: fr }, de: { t: de }, pt: { t: pt }, ar: { t: ar }, zh: { t: zh }, ja: { t: ja }, it: { t: it } },
+    resources: { en: { t: en }, uk: { t: uk }, ru: { t: ru }, es: { t: es }, fr: { t: fr }, de: { t: de }, pt: { t: pt }, ar: { t: ar }, zh: { t: zh }, ja: { t: ja }, it: { t: it } },
     // Deterministic initial language for SSG / first hydration paint.
     lng: 'en',
     fallbackLng: 'en',

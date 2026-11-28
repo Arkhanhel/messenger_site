@@ -56,7 +56,7 @@ export default function Compare() {
                 <tr>
                   <th style={{ ...th, color: 'var(--text-muted)' }}>{t('comparePage.feature')}</th>
                   {COLS.map((c) => (
-                    <th key={c} style={{ ...th, textAlign: 'center', color: c === 'Secretly' ? 'var(--accent)' : 'var(--text-primary)', fontFamily: "'Space Grotesk', sans-serif", fontSize: 15, background: c === 'Secretly' ? 'var(--accent-dim)' : 'transparent' }}>
+                    <th key={c} style={{ ...th, textAlign: 'center', color: c === 'Secretly' ? 'var(--accent)' : 'var(--text-primary)', fontSize: 15, background: c === 'Secretly' ? 'var(--accent-dim)' : 'transparent' }}>
                       {c}
                     </th>
                   ))}
@@ -66,7 +66,7 @@ export default function Compare() {
                 {rows.map((r, i) =>
                   r.header ? (
                     <tr key={i}>
-                      <td colSpan={COLS.length + 1} style={{ padding: '20px 18px 10px', borderTop: i === 0 ? 'none' : '1px solid var(--border)', fontFamily: "'Space Grotesk', sans-serif", fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent)', background: 'var(--bg-elevated)' }}>
+                      <td colSpan={COLS.length + 1} style={{ padding: '20px 18px 10px', borderTop: i === 0 ? 'none' : '1px solid var(--border)', fontSize: 12, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent)', background: 'var(--bg-elevated)' }}>
                         {r.label}
                       </td>
                     </tr>

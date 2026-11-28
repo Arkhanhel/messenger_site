@@ -98,7 +98,7 @@ export default function Teams() {
           <div style={{ maxWidth: 760, display: 'flex', flexDirection: 'column', gap: 12 }}>
             {compliance.map((f, i) => (
               <div key={i} className={`reveal reveal-delay-${Math.min(i + 1, 6)}`} style={{ padding: '24px 28px', background: 'var(--bg-surface)', border: '1px solid var(--border)', borderRadius: 'var(--r-md)' }}>
-                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 16, fontWeight: 600, marginBottom: 10 }}>{f.q}</h3>
+                <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 10 }}>{f.q}</h3>
                 <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.7 }}>{f.a}</p>
               </div>
             ))}

@@ -1,17 +1,12 @@
 import { Outlet, Navigate, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import type { RouteRecord } from 'vite-react-ssg'
-import Navbar          from './components/Navbar'
-import Footer          from './components/Footer'
 import ErrorBoundary   from './components/ErrorBoundary'
-import ScrollProgress  from './components/ScrollProgress'
-import BackToTop       from './components/BackToTop'
-import PageTransition  from './components/PageTransition'
-import CursorSystem    from './components/CursorSystem'
-import CircuitField    from './components/CircuitField'
 import Seo             from './components/Seo'
 import Analytics       from './components/Analytics'
-import useLenis        from './hooks/useLenis'
+import Header          from './components/v2/Header'
+import Footer          from './components/v2/Footer'
+import SiteEffects     from './components/v2/SiteEffects'
 import i18n, { detectPreferredLanguage } from './i18n'
 
 /* ──────────────────────────────────────────────────────────────
@@ -33,9 +28,28 @@ function ScrollReset() {
   return null
 }
 
+/* Page transition (v2): content rises in on real navigations only — the
+   pre-rendered first paint is never hidden. */
+function PageTransition({ children }: { children: ReactNode }) {
+  const { pathname } = useLocation()
+  const ref = useRef<HTMLDivElement>(null)
+  const first = useRef(true)
+  useEffect(() => {
+    if (first.current) { first.current = false; return }
+    const el = ref.current
+    if (!el || !el.animate || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    el.animate([
+      { opacity: 0, transform: 'translateY(34px) scale(0.97)', filter: 'blur(10px)' },
+      { opacity: 1, transform: 'translateY(-4px) scale(1.005)', filter: 'blur(0px)', offset: 0.6 },
+      { opacity: 1, transform: 'none' },
+    ], { duration: 900, easing: 'cubic-bezier(.3,.9,.3,1)' })
+  }, [pathname])
+  return <div ref={ref}>{children}</div>
+}
+
 /* App shell / layout route — chrome that wraps every page. */
 function AppShell() {
-  useLenis()
+  const rootRef = useRef<HTMLDivElement>(null)
 
   // Apply the visitor's preferred language AFTER hydration so the first
   // client render still matches the English pre-rendered HTML.
@@ -50,19 +64,18 @@ function AppShell() {
     <ErrorBoundary>
       <Seo />
       <Analytics />
-      <CircuitField />
-      <CursorSystem />
-      <ScrollProgress />
       <ScrollReset />
-      <a href="#main" className="skip-link">Skip to content</a>
-      <Navbar />
-      <main id="main">
-        <PageTransition>
-          <Outlet />
-        </PageTransition>
-      </main>
-      <Footer />
-      <BackToTop />
+      <div ref={rootRef} className="site-root">
+        <SiteEffects rootRef={rootRef} />
+        <a href="#main" className="skip-link">Skip to content</a>
+        <Header />
+        <main id="main" className="site-main">
+          <PageTransition>
+            <Outlet />
+          </PageTransition>
+          <Footer />
+        </main>
+      </div>
     </ErrorBoundary>
   )
 }
@@ -78,6 +91,7 @@ export const routes: RouteRecord[] = [
     element: <AppShell />,
     children: [
       { index: true,                 lazy: () => import('./pages/Home').then(m => ({ Component: m.default })) },
+      { path: 'new',                 lazy: () => import('./pages/WhatsNew').then(m => ({ Component: m.default })) },
       { path: 'about',               lazy: () => import('./pages/About').then(m => ({ Component: m.default })) },
       { path: 'download',            lazy: () => import('./pages/Download').then(m => ({ Component: m.default })) },
       { path: 'download/android',    lazy: () => import('./pages/PlatformPage').then(m => ({ Component: () => <m.default platform="android" /> })) },

@@ -19,7 +19,12 @@ export function useReveal() {
     )
 
     const targets = el.querySelectorAll('.reveal')
-    targets.forEach((t) => observer.observe(t))
+    // Blocks already on screen show at once (no waiting for the observer's
+    // first callback, which can lag on slow devices); the rest fade in.
+    targets.forEach((t) => {
+      if (t.getBoundingClientRect().top < window.innerHeight * 0.92) t.classList.add('is-visible')
+      else observer.observe(t)
+    })
 
     return () => observer.disconnect()
   }, [])

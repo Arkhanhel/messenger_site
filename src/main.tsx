@@ -1,9 +1,11 @@
 import { ViteReactSSG } from 'vite-react-ssg'
 import { routes } from './App'
-import './fonts.css'
-import './index.css'
-import './visuals.css'
-import './premium.css'
+import '@fontsource-variable/nunito/wght.css'
+import '@fontsource/caveat/latin-500.css'
+import '@fontsource/caveat/latin-700.css'
+import '@fontsource/caveat/cyrillic-500.css'
+import '@fontsource/caveat/cyrillic-700.css'
+import './styles/site.css'
 import './i18n'
 
 /* vite-react-ssg entry: statically pre-renders every route to HTML at

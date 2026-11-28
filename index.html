@@ -8,25 +8,9 @@
          twitter:title/description are injected per route by components/Seo.tsx
          (see src/seo.ts). Only shared/static tags live here. -->
 
-    <!-- Theme + icons -->
-    <meta name="theme-color" content="#0a0a0c" />
-
-    <!-- Apply the saved/system theme before first paint (no flash of wrong theme) -->
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem('theme');
-          if (t !== 'light' && t !== 'dark') {
-            t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-          }
-          document.documentElement.setAttribute('data-theme', t);
-          var m = document.querySelector('meta[name="theme-color"]');
-          if (m) m.setAttribute('content', t === 'light' ? '#fbf8f3' : '#0a0a0c');
-        } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'dark');
-        }
-      })();
-    </script>
+    <!-- One dark theme (v2 design) -->
+    <meta name="theme-color" content="#06040b" />
+    <meta name="color-scheme" content="dark" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
     <!-- Glyph only, black/white by the browser's colour scheme; PNGs above are the fallback -->
@@ -48,12 +32,7 @@
     <meta name="twitter:site"        content="@Secretly_App" />
     <meta name="twitter:image"       content="https://www.secretlyapp.com/og-image.jpg" />
 
-    <!-- Fonts are self-hosted (see src/fonts.css) — no external requests. -->
-
-    <!-- No-script fallback -->
-    <noscript>
-      <style>body { cursor: auto !important; }</style>
-    </noscript>
+    <!-- Fonts are self-hosted (@fontsource, bundled) — no external requests. -->
   </head>
   <body>
     <div id="root"></div>

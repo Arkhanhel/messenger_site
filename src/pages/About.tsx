@@ -62,10 +62,10 @@ export default function About() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 32 }}>
             {(t('aboutStats', { returnObjects: true }) as Array<{value:string;label:string;sub:string}>).map((stat, i) => (
               <div key={i} className={`pillar reveal reveal-delay-${i + 1}`}>
-                <div style={{ fontSize: 48, fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, color: 'var(--accent)', marginBottom: 8, letterSpacing: '-0.04em' }}>
+                <div style={{ fontSize: 48, fontWeight: 700, color: 'var(--accent)', marginBottom: 8, letterSpacing: '-0.04em' }}>
                   {stat.value}
                 </div>
-                <div style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 600, fontSize: 16, marginBottom: 6 }}>
+                <div style={{ fontWeight: 600, fontSize: 16, marginBottom: 6 }}>
                   {stat.label}
                 </div>
                 <div style={{ fontSize: 14, color: 'var(--text-secondary)' }}>{stat.sub}</div>

@@ -25,6 +25,11 @@ export const SEO_BY_PATH: Record<string, SeoEntry> = {
     description:
       'Secretly is an end-to-end encrypted messenger with no phone number, no email, no ads, and no trackers. Private chats, calls, and file sharing on your phone and computer.',
   },
+  '/new': {
+    title: 'What’s New in Secretly 1.9 — A New Look, Everywhere',
+    description:
+      'Secretly 1.9: liquid glass, a new home screen, rethought messages, emoji that fill the screen, animated profiles, a redesigned call screen and a photo editor.',
+  },
   '/download': {
     title: 'Download Secretly — Android, iOS, Windows and macOS',
     description:

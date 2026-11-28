@@ -43,7 +43,7 @@ export default function Help() {
                   border: '1px solid var(--border)',
                   borderRadius: 'var(--r-md)',
                 }}>
-                <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 16, fontWeight: 600, marginBottom: 10 }}>
+                <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 10 }}>
                   {item.q}
                 </h3>
                 <p style={{ fontSize: 14, color: 'var(--text-secondary)', lineHeight: 1.7 }}>
@@ -56,7 +56,7 @@ export default function Help() {
           {/* Contact CTA */}
           <div className="reveal reveal-delay-2" style={{ padding: '40px 48px', background: 'var(--bg-elevated)', border: '1px solid var(--border)', borderRadius: 'var(--r-xl)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 24 }}>
             <div>
-              <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, fontSize: 20, marginBottom: 6 }}>{t('help.contactTitle')}</h3>
+              <h3 style={{ fontWeight: 700, fontSize: 20, marginBottom: 6 }}>{t('help.contactTitle')}</h3>
               <p style={{ color: 'var(--text-secondary)', fontSize: 14 }}>{t('help.contactSub')}</p>
             </div>
             <Link to="/contact" className="btn btn--primary">{t('help.contactBtn')}</Link>

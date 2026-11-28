@@ -1,12 +1,15 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { Head } from 'vite-react-ssg'
-import { useReveal } from '../hooks/useReveal'
-import { useCountUp } from '../hooks/useCountUp'
-import MagneticButton from '../components/MagneticButton'
-import { EncryptionFlow } from '../components/SecurityVisuals'
-import FeatureScene from '../components/FeatureScenes'
+import { SITE } from '../config'
+import SitePhone from '../components/v2/SitePhone'
+import MacBook from '../components/v2/MacBook'
+import Fit from '../components/v2/Fit'
+import MacBookPro3D from '../components/v2/MacBookPro3D'
+import EncryptionPipeline from '../components/v2/EncryptionPipeline'
+import CtaBand from '../components/v2/CtaBand'
+import { Apple, PlayStore, Monitor, Arrow, ChevronL, ChevronR, Shield, Grid4, Devices } from '../components/v2/icons'
 
 /* Structured data (JSON-LD) for rich results — Organization + the app. */
 const STRUCTURED_DATA = {
@@ -39,358 +42,300 @@ const STRUCTURED_DATA = {
   ],
 }
 
-const FEATURE_ICONS = [
-  '/icons/chat.png', '/icons/phone.png', '/icons/camera.png',
-  '/icons/group-call.png', '/icons/collaboration.png', '/icons/user.png',
-  '/icons/monitor.png', '/icons/edit.png', '/icons/microphone.png',
+/* Same numbers as the previous home page: 256-bit encryption, 4 platforms
+   with a working download, 8 languages in the APP (not the site), 0 phone
+   numbers or emails required. */
+const STATS = [
+  { k: 'encryption', v: '256-bit' },
+  { k: 'platforms', v: '4' },
+  { k: 'languages', v: '8' },
+  { k: 'noData', v: '0' },
 ]
 
-const SCENARIO_ICONS = [
-  '/icons/user.png', '/icons/group-call.png',
-  '/icons/collaboration.png', '/icons/monitor.png',
+const TRUST_COLORS = ['#C3A4FF', '#FFB07A', '#E98BDD', '#7DD3FC']
+
+/* Visual meta for the five «New in 1.9» stories (copy lives in i18n v2.news.items). */
+export const NEWS_META = [
+  { src: '/site/m-home.webp', grad: 'linear-gradient(90deg, #FFB07A 0%, #C3A4FF 55%, #E98BDD 100%)', glow: 'rgba(150,90,255,0.5)', tint: 'violet' },
+  { src: '/site/m-voice.webp', grad: 'linear-gradient(90deg, #C3A4FF 0%, #93A8FF 100%)', glow: 'rgba(90,110,255,0.5)', tint: 'blue' },
+  { src: '/site/m-emoji.webp', grad: 'linear-gradient(90deg, #C3A4FF 0%, #E98BDD 50%, #FFB07A 100%)', glow: 'rgba(233,139,221,0.45)', tint: 'pink' },
+  { src: '/site/m-covers.webp', grad: 'linear-gradient(90deg, #FFB07A 0%, #C3A4FF 50%, #93A8FF 100%)', glow: 'rgba(255,150,100,0.42)', tint: 'peach' },
+  { src: '/site/m-call.webp', grad: 'linear-gradient(90deg, #93A8FF 0%, #5EEAD4 100%)', glow: 'rgba(60,140,255,0.48)', tint: 'blue' },
 ]
 
-const PILLAR_ICONS = [
-  <svg key="os" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
-    <path d="M9 18c-4.51 2-5-2-7-2"/>
-  </svg>,
-  <svg key="zk" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
-    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-  </svg>,
-  <svg key="enc" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-  </svg>,
+type NewsItem = { no: string; t1: string; t2: string; lead: string; alt: string }
+type LinkCard = { t: string; d: string; cta: string }
+
+/* Trust marquee: 40 px/s, seamless over a duplicated list. */
+function TrustMarquee() {
+  const { t } = useTranslation()
+  const track = useRef<HTMLDivElement>(null)
+  const items = t('trust.items', { returnObjects: true }) as string[]
+  useEffect(() => {
+    const el = track.current
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    let x = 0, raf = 0, last = performance.now()
+    const tick = (now: number) => {
+      raf = requestAnimationFrame(tick)
+      const dt = Math.min(0.05, (now - last) / 1000); last = now
+      if (document.hidden) return
+      x -= dt * 40
+      const half = el.scrollWidth / 2
+      if (half && -x > half) x += half
+      el.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [items])
+  const list = [...items, ...items]
+  return (
+    <div className="marquee" data-glass="off">
+      <div ref={track} className="marquee__track">
+        {list.map((label, i) => (
+          <span key={i} className="marquee__item" aria-hidden={i >= items.length ? true : undefined}>
+            <span className="marquee__dot" style={{ ['--c' as string]: TRUST_COLORS[i % TRUST_COLORS.length] }} />{label}
+          </span>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/* «New in 1.9» horizontal rail. */
+function NewsRail() {
+  const { t } = useTranslation()
+  const rail = useRef<HTMLDivElement>(null)
+  const news = t('v2.news.items', { returnObjects: true }) as NewsItem[]
+  const by = (d: number) => {
+    const r = rail.current
+    if (!r) return
+    const rtl = getComputedStyle(r).direction === 'rtl'
+    r.scrollBy({ left: (rtl ? -d : d), behavior: 'smooth' })
+  }
+  return (
+    <section data-tint="pink" className="sec" style={{ paddingLeft: 0, paddingRight: 0 }}>
+      <div className="rail-head">
+        <div data-reveal className="stack" style={{ gap: 22 }}>
+          <div className="eyebrow" style={{ ['--ac' as string]: 'var(--pink-2)' }}>{t('v2.home.newsEyebrow')}</div>
+          <h2 className="h2">{t('v2.home.newsT1')}<span className="grad grad--55">{t('v2.home.newsT2')}</span></h2>
+        </div>
+        <div className="rail-btns">
+          <button type="button" className="rail-btn" onClick={() => by(-420)} aria-label={t('v2.home.prev')}><ChevronL /></button>
+          <button type="button" className="rail-btn rail-btn--w" onClick={() => by(420)} aria-label={t('v2.home.next')}><ChevronR /></button>
+        </div>
+      </div>
+      <div ref={rail} className="rail">
+        {news.map((c, i) => {
+          const m = NEWS_META[i]
+          return (
+            <Link key={i} to="/new" data-spot className="news-card spot">
+              <div className="news-card__no">{c.no}</div>
+              <div className="news-card__t">{c.t1} <span className="grad" style={{ ['--g' as string]: m.grad }}>{c.t2}</span></div>
+              <div className="news-card__lead">{c.lead}</div>
+              <div className="news-card__glow" style={{ ['--glow' as string]: m.glow }} />
+              <div className="news-card__phone"><SitePhone src={m.src} w={250} alt={c.alt} /></div>
+            </Link>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
+const LINK_CARDS = [
+  { to: '/security', icon: <Shield />, rgb: '134, 239, 172', hex: '#86EFAC', bg: 'linear-gradient(160deg, rgba(30,190,120,0.16), rgba(255,255,255,0.02))' },
+  { to: '/features', icon: <Grid4 />, rgb: '195, 164, 255', hex: '#C3A4FF', bg: 'linear-gradient(160deg, rgba(140,90,255,0.2), rgba(255,255,255,0.02))' },
+  { to: '/download', icon: <Devices />, rgb: '147, 197, 253', hex: '#93C5FD', bg: 'linear-gradient(160deg, rgba(59,130,246,0.2), rgba(255,255,255,0.02))' },
 ]
 
-const PLATFORM_DATA = [
-  { name: 'Android',      icon: '/icons/android.png',  to: '/download/android'  },
-  { name: 'iPhone & iPad',icon: '/icons/macos.png',    to: '/download/ios'      },
-  { name: 'Windows',      icon: '/icons/monitor.png',  to: '/download/desktop'  },
-  { name: 'macOS',        icon: '/icons/icons8-macbook-100.png', to: '/download/desktop'  },
-]
-
-/* ══════════════════════════════════════════════════════════════
-   HOME PAGE
-   ══════════════════════════════════════════════════════════════ */
 export default function Home() {
   const { t } = useTranslation()
-  const s1Ref = useReveal()
-  const s2Ref = useReveal()
-  const s3Ref = useReveal()
-  const s4Ref = useReveal()
-  const s5Ref = useReveal()
-  const statsRef = useReveal()
-
-  const [encRef,    encVal]    = useCountUp(256, 1800, '-bit')
-  // Столько площадок, на сколько в config.ts есть рабочая ссылка: Android,
-  // iOS, macOS и (с 24.09.2026) Windows. Счётчик не обещает того, чего нельзя
-  // скачать, — раньше он показывал пять при двух доступных.
-  const [platRef,   platVal]   = useCountUp(4, 1400, '')
-  // Языки интерфейса ПРИЛОЖЕНИЯ (8), а не сайта (10) — подпись это и говорит.
-  const [langRef,   langVal]   = useCountUp(8, 1600, '')
-  const [noDataRef, noDataVal] = useCountUp(0, 800, '')
+  const proof = t('v2.home.proof', { returnObjects: true }) as string[]
+  const links = t('v2.home.links', { returnObjects: true }) as LinkCard[]
+  const scenarios = t('scenarios', { returnObjects: true }) as Array<{ title: string; body: string }>
+  const steps = t('steps', { returnObjects: true }) as Array<{ num: string; title: string; body: string }>
+  const capabilities = t('features', { returnObjects: true }) as Array<{ title: string; body: string }>
+  const pillars = t('pillars', { returnObjects: true }) as Array<{ title: string; body: string }>
 
   return (
     <>
       <Head>
-        <link rel="preload" as="image" href="/Chat.avif" type="image/avif" />
         <script type="application/ld+json">{JSON.stringify(STRUCTURED_DATA)}</script>
       </Head>
 
       {/* ── HERO ── */}
-      <section id="hero-zone" className="hero bg-grid">
-        {/* Atmospheric gradient */}
-        <div className="hero__atmosphere" />
-
-        {/* Trail overlay — icons spawn here, clipped to hero */}
-        <div id="trail-overlay" className="hero__trail-overlay" />
-
-        <div className="container">
-          <div className="hero__content">
-            {/* Left: text stack */}
-            <div className="hero__text">
-              <span className="hero__kicker">{t('hero.kicker')}</span>
-
-              <h1 className="hero__headline">
-                {t('hero.headline').split('\n').map((line, i, arr) => (
-                  <span key={i}>{line}{i < arr.length - 1 && <br />}</span>
-                ))}
-              </h1>
-
-              <p className="hero__subhead">{t('hero.subhead')}</p>
-
-              <div className="hero__cta-group">
-                <MagneticButton strength={8}>
-                  <Link to="/download" className="btn btn--primary btn--large">
-                    {t('hero.ctaDownload')}
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                      <polyline points="7 10 12 15 17 10"/>
-                      <line x1="12" y1="15" x2="12" y2="3"/>
-                    </svg>
-                  </Link>
-                </MagneticButton>
-                <MagneticButton strength={8}>
-                  <Link to="/about" className="btn btn--ghost btn--large">
-                    {t('hero.ctaHow')}
-                  </Link>
-                </MagneticButton>
-              </div>
-
-              <div className="hero__proof">
-                <span>{t('hero.proofOpenSource')}</span>
-                <span className="hero__proof-dot" />
-                <a className="hero__proof-link" href="https://github.com/Arkhanhel/Secretly/blob/main/docs/THREAT_MODEL.md" target="_blank" rel="noopener noreferrer">{t('hero.proofVerified')}</a>
-                <span className="hero__proof-dot" />
-                <span>{t('hero.proofZK')}</span>
-              </div>
+      <section data-tint="violet" className="hero">
+        <div className="hero__grid">
+          <div className="hero__copy">
+            <Link to="/new" className="chip" data-glass>
+              <span className="chip__tag">{t('v2.home.chipTag')}</span><span>{t('v2.home.chip')}</span><Arrow />
+            </Link>
+            <h1 className="h1-hero">{t('v2.home.h1a')}<span className="grad">{t('v2.home.h1b')}</span>{t('v2.home.h1c')}</h1>
+            <p className="lead" style={{ maxWidth: 560 }}>{t('hero.subhead')}</p>
+            <div className="hero__cta">
+              <a href={SITE.download.ios} className="store-btn store-btn--white" target="_blank" rel="noopener noreferrer">
+                <Apple /><span className="store-btn__txt"><span className="store-btn__sm">{t('v2.home.appStoreSm')}</span><span className="store-btn__lg">{t('v2.home.appStoreLg')}</span></span>
+              </a>
+              <a href={SITE.download.android} className="store-btn store-btn--glass" target="_blank" rel="noopener noreferrer">
+                <PlayStore /><span className="store-btn__txt"><span className="store-btn__sm">{t('v2.home.playSm')}</span><span className="store-btn__lg">{t('v2.home.playLg')}</span></span>
+              </a>
+              <Link to="/download" className="text-link"><Monitor />{t('v2.home.desktop')}</Link>
             </div>
-
-            {/* Right: hero devices visual */}
-            <div className="hero__visual">
-              <div className="hero__devices-wrap">
-                <div className="hero__devices-glow" />
-                <picture>
-                  <source srcSet="/Chat.avif" type="image/avif" />
-                  <source srcSet="/Chat.webp" type="image/webp" />
-                  <img
-                    src="/Chat-fallback.png"
-                    alt="Secretly running on a phone and a desktop, showing an encrypted chat"
-                    className="hero__devices-img hero__devices-img--landscape"
-                    width={1200}
-                    height={675}
-                    draggable={false}
-                    loading="eager"
-                  />
-                </picture>
-              </div>
+            <div className="proof">
+              <span>{proof[0]}</span><span className="proof__dot" />
+              <Link to="/security" style={{ color: 'var(--lavender)' }}>{proof[1]}</Link><span className="proof__dot" />
+              <span>{proof[2]}</span>
             </div>
           </div>
-        </div>
-
-        {/* Scroll hint */}
-        <div className="hero__scroll-hint">
-          <div className="scroll-line" />
+          <div className="hero__scene"><MacBookPro3D label={t('v2.home.deskAlt')} /></div>
         </div>
       </section>
 
-      {/* ── TRUST MARQUEE ── */}
-      <div className="trust-strip">
-        <div className="marquee-wrap">
-          <div className="marquee-track">
-            {[...(t('trust.items', { returnObjects: true }) as string[]), ...(t('trust.items', { returnObjects: true }) as string[])].map((item, i) => (
-              <div key={i} className="marquee-item">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                </svg>
-                {item}
+      <TrustMarquee />
+
+      {/* ── WATCH A MESSAGE TRAVEL ── */}
+      <section data-tint="green" className="sec" style={{ paddingTop: 'clamp(96px, 12vw, 150px)', paddingBottom: 'clamp(96px, 12vw, 150px)' }}>
+        <div className="wrap stack" style={{ gap: 48 }}>
+          <div data-reveal className="split-head">
+            <div className="stack" style={{ gap: 22 }}>
+              <div className="eyebrow" style={{ ['--ac' as string]: 'var(--green)' }}>{t('v2.home.travelEyebrow')}</div>
+              <h2 className="h2">{t('v2.home.travelTitle')}</h2>
+            </div>
+            <p className="lead lead--18" style={{ maxWidth: 540 }}>{t('v2.home.travelBody')}</p>
+          </div>
+          <div data-reveal><EncryptionPipeline /></div>
+        </div>
+      </section>
+
+      <NewsRail />
+
+      {/* ── LINK CARDS ── */}
+      <section data-tint="violet" className="sec">
+        <div className="wrap grid-fit" style={{ ['--min' as string]: '340px' }}>
+          {LINK_CARDS.map((c, i) => (
+            <Link key={c.to} to={c.to} data-reveal={i * 90} data-spot className="link-card spot" style={{ ['--sc' as string]: c.rgb, ['--spot-base' as string]: c.bg }}>
+              <span className="icon-tile" style={{ ['--tc' as string]: c.rgb, color: c.hex }}>{c.icon}</span>
+              <div className="stack" style={{ gap: 10 }}>
+                <div className="h3">{links[i]?.t}</div>
+                <div className="body">{links[i]?.d}</div>
+                <div className="link-arrow" style={{ ['--ac' as string]: c.hex, paddingTop: 6 }}>{links[i]?.cta}<Arrow /></div>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* ── BUILT FOR REAL PRIVACY (kept from the previous home page) ── */}
+      <section data-tint="peach" className="sec sec--tight">
+        <div className="wrap stack" style={{ gap: 40 }}>
+          <div data-reveal className="split-head">
+            <div className="stack" style={{ gap: 22 }}>
+              <div className="eyebrow" style={{ ['--ac' as string]: 'var(--peach)' }}>{t('home.s1Label')}</div>
+              <h2 className="h2 h2--md">{t('home.s1Title')}</h2>
+            </div>
+            <p className="lead lead--18" style={{ maxWidth: 560 }}>{t('home.s1Body')}</p>
+          </div>
+          <div className="stats-row" data-glass>
+            {STATS.map((st, i) => (
+              <div key={st.k} data-reveal={i * 70} className="stats-row__cell">
+                <div className="stats-row__n grad grad--55">{st.v}</div>
+                <div className="stats-row__l">{t(`stats.${st.k}`)}</div>
+              </div>
+            ))}
+          </div>
+          <div className="grid-fit" style={{ ['--min' as string]: '250px', gap: 16 }}>
+            {scenarios.map((sc, i) => (
+              <div key={i} data-reveal={i * 70} data-spot className="spot" style={{ padding: 26, borderRadius: 30, display: 'flex', flexDirection: 'column', gap: 10, ['--sc' as string]: '255, 176, 122' }}>
+                <h3 style={{ fontSize: 19 }}>{sc.title}</h3>
+                <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--muted)' }}>{sc.body}</p>
               </div>
             ))}
           </div>
         </div>
-      </div>
-
-      {/* ── STATS COUNTER ── */}
-      <section className="stats-section" ref={statsRef}>
-        <div className="container">
-          <div className="stats-grid">
-            <div className="stat-item reveal">
-              <span className="stat-number" ref={encRef}>{encVal}</span>
-              <span className="stat-label">{t('stats.encryption')}</span>
-            </div>
-            <div className="stat-item reveal reveal-delay-1">
-              <span className="stat-number" ref={platRef}>{platVal}</span>
-              <span className="stat-label">{t('stats.platforms')}</span>
-            </div>
-            <div className="stat-item reveal reveal-delay-2">
-              <span className="stat-number" ref={langRef}>{langVal}</span>
-              <span className="stat-label">{t('stats.languages')}</span>
-            </div>
-            <div className="stat-item reveal reveal-delay-3">
-              <span className="stat-number" ref={noDataRef}>{noDataVal}</span>
-              <span className="stat-label">{t('stats.noData')}</span>
-            </div>
-          </div>
-        </div>
       </section>
-      <div className="divider" />
 
-      {/* ── SECTION 1: SECURE BASE ── */}
-      <section className="section" ref={s1Ref}>
-        <div className="container">
-          <div className="reveal">
-            <p className="section-label">{t('home.s1Label')}</p>
+      {/* ── HOW IT WORKS ── */}
+      <section data-tint="green" className="sec sec--tight">
+        <div className="wrap stack" style={{ gap: 32 }}>
+          <div data-reveal className="stack" style={{ gap: 22, maxWidth: 900 }}>
+            <div className="eyebrow" style={{ ['--ac' as string]: 'var(--green)' }}>{t('home.s2Label')}</div>
+            <h2 className="h2 h2--md">{t('home.s2Title')}</h2>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 64, alignItems: 'start' }}>
-            <div>
-              <h2 className="section-title reveal reveal-delay-1">{t('home.s1Title')}</h2>
-              <p className="section-body reveal reveal-delay-2" style={{ marginBottom: 0 }}>{t('home.s1Body')}</p>
-            </div>
-            <div className="scenario-grid reveal reveal-delay-2">
-              {(t('scenarios', { returnObjects: true }) as Array<{title:string;body:string}>).map((s, i) => (
-                <div key={i} className="scenario-card">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-                    <img src={SCENARIO_ICONS[i]} alt="" style={{ width: 24, height: 24, filter: 'var(--icon-filter)', opacity: 0.8 }} />
-                    <h3 className="scenario-card__title" style={{ marginBottom: 0 }}>{s.title}</h3>
-                  </div>
-                  <p className="scenario-card__body">{s.body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-      <div className="divider" />
-
-      {/* ── SECTION 2: HOW IT WORKS ── */}
-      <section className="section" ref={s2Ref}
-        style={{ background: 'linear-gradient(180deg, var(--bg-base) 0%, var(--bg-surface) 100%)' }}>
-        <div className="container">
-          <p className="section-label reveal">{t('home.s2Label')}</p>
-          <h2 className="section-title reveal reveal-delay-1" style={{ maxWidth: 640, marginBottom: 64 }}>
-            {t('home.s2Title')}
-          </h2>
-          <div className="steps-grid">
-            {(t('steps', { returnObjects: true }) as Array<{num:string;title:string;body:string}>).map((step, i) => (
-              <div key={i} className={`step reveal reveal-delay-${i + 1}`}>
-                <span className="step__number">{step.num}</span>
-                <h3 className="step__title">{step.title}</h3>
-                <p className="step__body">{step.body}</p>
+          <div className="steps-band" data-glass>
+            {steps.map((st, i) => (
+              <div key={i} data-reveal={i * 80} className="steps-band__cell" style={i === steps.length - 1 ? { boxShadow: 'none' } : undefined}>
+                <div className="steps-band__no">{st.num}</div>
+                <h3 className="steps-band__t">{st.title}</h3>
+                <p className="steps-band__b">{st.body}</p>
               </div>
             ))}
           </div>
-          <div style={{ marginTop: 64, padding: 0, background: 'var(--bg-elevated)', border: '1px solid var(--border)', borderRadius: 'var(--r-xl)', display: 'flex', justifyContent: 'center', overflow: 'hidden' }}
-            className="reveal reveal-delay-2">
-            <picture>
-              <source srcSet="/ChatGPT.avif" type="image/avif" />
-              <source srcSet="/ChatGPT.webp" type="image/webp" />
-              <img src="/ChatGPT-fallback.png" alt="A preview of the Secretly chat interface"
-                   width={1899} height={828}
-                   style={{ width: '100%', height: 'auto', display: 'block', objectFit: 'cover' }}
-                   draggable={false} loading="lazy" />
-            </picture>
-          </div>
         </div>
       </section>
-      <div className="divider" />
 
-      {/* ── SECTION 3: CORE CAPABILITIES ── */}
-      <section className="section" ref={s3Ref}>
-        <div className="container">
-          <p className="section-label reveal">{t('home.s3Label')}</p>
-          <h2 className="section-title reveal reveal-delay-1" style={{ maxWidth: 600, marginBottom: 48 }}>
-            {t('home.s3Title')}
-          </h2>
-          <div className="feature-grid reveal reveal-delay-2">
-            {(t('features', { returnObjects: true }) as Array<{title:string;body:string}>).map((f, i) => (
-              <div key={i} className="feature-cell tilt-card"
-                onMouseMove={e => {
-                  const el   = e.currentTarget as HTMLDivElement
-                  const rect = el.getBoundingClientRect()
-                  const x    = ((e.clientX - rect.left) / rect.width  - 0.5) * 16
-                  const y    = ((e.clientY - rect.top)  / rect.height - 0.5) * -16
-                  el.style.transform = `perspective(600px) rotateX(${y}deg) rotateY(${x}deg) translateZ(8px)`
-                  el.style.transition = 'transform 0.05s linear'
-                }}
-                onMouseLeave={e => {
-                  const el = e.currentTarget as HTMLDivElement
-                  el.style.transform = 'perspective(600px) rotateX(0) rotateY(0) translateZ(0)'
-                  el.style.transition = 'transform 0.6s cubic-bezier(0.23,1,0.32,1)'
-                }}
-              >
-                <div className="feature-cell__accent" />
-                <FeatureScene type={i} />
-                <h3 className="feature-cell__title">{f.title}</h3>
-                <p className="feature-cell__body">{f.body}</p>
+      {/* ── CORE CAPABILITIES ── */}
+      <section data-tint="violet" className="sec sec--tight">
+        <div className="wrap stack" style={{ gap: 32 }}>
+          <div data-reveal className="stack" style={{ gap: 22 }}>
+            <div className="eyebrow">{t('home.s3Label')}</div>
+            <h2 className="h2 h2--md" style={{ maxWidth: 820 }}>{t('home.s3Title')}</h2>
+          </div>
+          <div className="grid-fill" style={{ ['--min' as string]: '280px' }}>
+            {capabilities.map((f, i) => (
+              <div key={i} data-spot className="feat-card spot">
+                <h3 className="feat-card__n">{f.title}</h3>
+                <p className="feat-card__d">{f.body}</p>
               </div>
             ))}
           </div>
-          <div className="reveal reveal-delay-3" style={{ textAlign: 'center', marginTop: 44 }}>
-            <Link to="/features" className="btn btn--ghost">{t('home.allFeatures')}</Link>
-          </div>
+          <Link to="/features" className="link-arrow"><span>{t('home.allFeatures')}</span><Arrow /></Link>
         </div>
       </section>
-      <div className="divider" />
 
-      {/* ── SECTION 4: TRUST PILLARS ── */}
-      <section className="section"
-        ref={s4Ref}
-        style={{ background: 'linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-base) 100%)' }}>
-        <div className="container">
-          <p className="section-label reveal">{t('home.s4Label')}</p>
-          <h2 className="section-title reveal reveal-delay-1" style={{ maxWidth: 560, marginBottom: 48 }}>
-            {t('home.s4Title')}
-          </h2>
-          <div className="pillars-grid">
-            {(t('pillars', { returnObjects: true }) as Array<{title:string;body:string}>).map((p, i) => (
-              <div key={i} className={`pillar reveal reveal-delay-${i + 1}`}>
-                <div className="pillar__icon">{PILLAR_ICONS[i]}</div>
-                <h3 className="pillar__title">{p.title}</h3>
-                <p className="pillar__body">{p.body}</p>
+      {/* ── TRUST THROUGH TRANSPARENCY ── */}
+      <section data-tint="green" className="sec sec--tight">
+        <div className="wrap stack" style={{ gap: 32 }}>
+          <div data-reveal className="stack" style={{ gap: 22 }}>
+            <div className="eyebrow" style={{ ['--ac' as string]: 'var(--green)' }}>{t('home.s4Label')}</div>
+            <h2 className="h2 h2--md">{t('home.s4Title')}</h2>
+          </div>
+          <div className="grid-fit" style={{ ['--min' as string]: '280px' }}>
+            {pillars.map((pl, i) => (
+              <div key={i} data-reveal={i * 80} className="card-g" style={{ padding: 30, borderRadius: 34, gap: 12 }}>
+                <h3 style={{ fontSize: 20 }}>{pl.title}</h3>
+                <p style={{ fontSize: 15, lineHeight: 1.6, color: 'var(--muted)' }}>{pl.body}</p>
               </div>
             ))}
           </div>
-
-          <div className="reveal reveal-delay-2" style={{ marginTop: 48, maxWidth: 920, marginLeft: 'auto', marginRight: 'auto' }}>
-            <EncryptionFlow />
-          </div>
-
-          <div
-            className="reveal reveal-delay-3"
-            style={{
-              marginTop: 48,
-              padding: '40px 48px',
-              background: 'var(--bg-elevated)',
-              border: '1px solid var(--border)',
-              borderRadius: 'var(--r-xl)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 20,
-            }}>
-            <p style={{ fontSize: 20, fontFamily: "'Space Grotesk', sans-serif", fontWeight: 600, lineHeight: 1.4, letterSpacing: '-0.02em', maxWidth: 600 }}>
-              {t('home.quote')}
-            </p>
-            <p style={{ fontSize: 14, color: 'var(--text-muted)', letterSpacing: '0.04em' }}>
-              {t('home.quoteAuthor')}
-            </p>
-          </div>
+          <figure data-reveal className="quote">
+            <blockquote>{t('home.quote')}</blockquote>
+            <figcaption>{t('home.quoteAuthor')}</figcaption>
+          </figure>
         </div>
       </section>
-      <div className="divider" />
 
-      {/* ── SECTION 5: DOWNLOAD CTA ── */}
-      <section className="cta-section" ref={s5Ref}>
-        <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-          <p className="section-label reveal" style={{ justifyContent: 'center' }}>{t('home.s5Label')}</p>
-          <h2 className="cta-section__title reveal reveal-delay-1">{t('home.s5Title')}</h2>
-          <p className="cta-section__sub reveal reveal-delay-2">{t('home.s5Sub')}</p>
-
-          <div className="platform-grid reveal reveal-delay-3" style={{ maxWidth: 560, margin: '0 auto' }}>
-            {PLATFORM_DATA.map((p, i) => (
-              <Link key={i} to={p.to} className="platform-card">
-                <img src={p.icon} alt="" className="platform-card__icon" />
-                <div className="platform-card__info">
-                  <p className="platform-card__label">{t('platforms.label')}</p>
-                  <p className="platform-card__name">{p.name}</p>
-                </div>
-                <svg className="platform-card__arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-              </Link>
-            ))}
+      {/* ── DESKTOP TEASER ── */}
+      <section data-tint="blue" className="sec">
+        <div className="wrap stack center" style={{ gap: 40 }}>
+          <div data-reveal className="stack center" style={{ gap: 22, maxWidth: 860 }}>
+            <div className="eyebrow" style={{ ['--ac' as string]: 'var(--blue)' }}>{t('v2.home.deskEyebrow')}</div>
+            <h2 className="h2">{t('v2.home.deskT1')}<span className="grad grad--blue">{t('v2.home.deskT2')}</span></h2>
           </div>
-
-          <div className="reveal reveal-delay-4" style={{ marginTop: 28 }}>
-            <Link to="/pricing" className="btn btn--ghost">{t('home.s5Pricing')}</Link>
+          <Fit w={1090} h={720}>
+            <div style={{ position: 'absolute', left: 40, top: 60, width: 1000, height: 640, background: 'radial-gradient(closest-side, rgba(80,120,255,0.4), rgba(80,120,255,0))' }} />
+            <div style={{ position: 'absolute', left: 0, top: 10 }}><MacBook src="/site/d-chat.webp" w={880} ratio={1.6} alt={t('v2.home.deskAlt')} /></div>
+            <div style={{ position: 'absolute', left: 878, top: 288, filter: 'drop-shadow(-20px 28px 34px rgba(0,0,0,0.6))' }}><SitePhone src="/site/m-home.webp" w={196} /></div>
+          </Fit>
+          <p className="lead lead--18" style={{ maxWidth: 640 }}>{t('home.s5Sub')}</p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, justifyContent: 'center' }}>
+            <Link to="/download" className="btn-line"><span>{t('v2.home.deskCta')}</span><Arrow /></Link>
+            <Link to="/pricing" className="link-arrow" style={{ padding: '13px 10px', fontSize: 15 }}><span>{t('home.s5Pricing')}</span><Arrow /></Link>
           </div>
-
-          <p className="reveal reveal-delay-4" style={{ marginTop: 24, fontSize: 13, color: 'var(--text-muted)' }}>
-            {t('home.s5Note')}
-          </p>
+          <p style={{ fontSize: 14, color: 'var(--muted)' }}>{t('home.s5Note')}</p>
         </div>
       </section>
+
+      <CtaBand />
     </>
   )
 }

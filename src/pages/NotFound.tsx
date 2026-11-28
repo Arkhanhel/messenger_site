@@ -27,7 +27,7 @@ export default function NotFound() {
         <span style={{ display: 'block', width: 28, height: 1.5, background: 'var(--accent)' }} />
         {t('notFound.code')}
       </p>
-      <h1 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontFamily: "'Space Grotesk', sans-serif", fontWeight: 700, marginBottom: 20 }}>
+      <h1 style={{ fontSize: 'clamp(2rem, 4vw, 3rem)', fontWeight: 700, marginBottom: 20 }}>
         {t('notFound.title')}
       </h1>
       <p style={{ color: 'var(--text-secondary)', fontSize: 17, marginBottom: 40, maxWidth: 420 }}>
