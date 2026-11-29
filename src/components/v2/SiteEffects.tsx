@@ -29,6 +29,7 @@ export default function SiteEffects({ rootRef }: { rootRef: RefObject<HTMLElemen
   const pathRef = useRef(pathname)
   pathRef.current = pathname
   const first = useRef(true)
+  const scrimRef = useRef<(() => void) | null>(null)
 
   /* Scene, glass, scrim, tint, reveal, tilt, spotlight — once. */
   useEffect(() => {
@@ -36,6 +37,8 @@ export default function SiteEffects({ rootRef }: { rootRef: RefObject<HTMLElemen
     if (!root) return
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
     const fine = matchMedia('(pointer: fine)').matches
+    // Set before first paint by the inline script in index.html.
+    const lite = document.documentElement.classList.contains('lite')
     let dead = false
     let glass: LiquidGlass | null = null
 
@@ -49,29 +52,32 @@ export default function SiteEffects({ rootRef }: { rootRef: RefObject<HTMLElemen
         await s.start()
         if (dead) { s.destroy(); return }
         scene.current = s
+        canvas.current?.classList.add('is-on')
       }).catch(() => { /* WebGL unavailable: the gradient fallback stays */ })
     }
+    // Heavy effects (WebGL scene, glass refraction) are desktop-only: phones,
+    // tablets and weak devices keep the static gradient backdrop.
     const idle = (window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number }).requestIdleCallback
-    if (idle) idle(startScene, { timeout: 1200 }); else setTimeout(startScene, 200)
-
-    import('../../lib/liquid-glass').then(({ LiquidGlass }) => {
-      if (dead) return
-      glass = new LiquidGlass(root).start()
-    })
-
-    /* Scrim: darkens the scene as the home hero scrolls out. */
-    let scrimV = 0.48, raf = 0, last = performance.now()
-    const tick = (now: number) => {
-      raf = requestAnimationFrame(tick)
-      const dt = Math.min(0.05, (now - last) / 1000); last = now
-      if (document.hidden) return
-      const home = pathRef.current === '/'
-      const target = home ? Math.min(1, scrollY / innerHeight) * 0.5 : 0.48
-      scrimV += (target - scrimV) * Math.min(1, dt * 4)
-      if (scrim.current) scrim.current.style.opacity = scrimV.toFixed(3)
+    if (!lite) {
+      if (idle) idle(startScene, { timeout: 2500 }); else setTimeout(startScene, 600)
+      import('../../lib/liquid-glass').then(({ LiquidGlass }) => {
+        if (dead) return
+        glass = new LiquidGlass(root).start()
+      })
     }
-    if (pathRef.current === '/') scrimV = 0
-    raf = requestAnimationFrame(tick)
+
+    /* Scrim: darkens the scene as the home hero scrolls out. Updated on scroll
+       (rAF-throttled) instead of every frame; CSS eases the change. */
+    let raf = 0, lastV = ''
+    const setScrim = () => {
+      raf = 0
+      const home = pathRef.current === '/'
+      const v = (home ? Math.min(1, scrollY / innerHeight) * 0.5 : 0.48).toFixed(2)
+      if (v !== lastV && scrim.current) { lastV = v; scrim.current.style.opacity = v }
+    }
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(setScrim) }
+    if (!lite) { addEventListener('scroll', onScroll, { passive: true }); setScrim() }
+    scrimRef.current = setScrim
 
     /* Tint follows the section in the middle of the viewport. */
     const tio = new IntersectionObserver((es) => {
@@ -139,11 +145,11 @@ export default function SiteEffects({ rootRef }: { rootRef: RefObject<HTMLElemen
     }
     addEventListener('pointermove', onMove, { passive: true })
 
-    canvas.current?.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 1600, easing: 'ease-out' })
 
     return () => {
       dead = true
       cancelAnimationFrame(raf)
+      removeEventListener('scroll', onScroll)
       removeEventListener('pointermove', onMove)
       tio.disconnect(); rio.disconnect(); mo.disconnect(); clearTimeout(mot)
       scene.current?.destroy(); scene.current = null
@@ -153,6 +159,7 @@ export default function SiteEffects({ rootRef }: { rootRef: RefObject<HTMLElemen
 
   /* Route change: hero mode, base tint and the camera "warp". */
   useEffect(() => {
+    scrimRef.current?.()
     const s = scene.current
     if (first.current) { first.current = false; return }
     if (!s) return
@@ -167,10 +174,7 @@ export default function SiteEffects({ rootRef }: { rootRef: RefObject<HTMLElemen
       <canvas ref={canvas} className="bd-canvas" aria-hidden="true" />
       <div ref={scrim} className="bd-scrim" aria-hidden="true" style={pathname === '/' ? { opacity: 0 } : undefined} />
       <div className="bd-vignette" aria-hidden="true" />
-      <svg className="bd-grain" aria-hidden="true" focusable="false">
-        <filter id="bd-grain-f"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" /></filter>
-        <rect width="100%" height="100%" filter="url(#bd-grain-f)" />
-      </svg>
+      <div className="bd-grain" aria-hidden="true" />
     </>
   )
 }

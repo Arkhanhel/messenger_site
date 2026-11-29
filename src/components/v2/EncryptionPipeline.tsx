@@ -291,7 +291,6 @@ export default function EncryptionPipeline() {
                 <rect x="52" y="78" width="26" height="20" rx="5" />
                 <path ref={setRef('shA')} d="M57 78v-6a8 8 0 0 1 16 0v6" style={{ transition: 'transform 0.5s cubic-bezier(.34,1.56,.64,1)', transformOrigin: '73px 78px', transformBox: 'view-box' }} />
               </g>
-              <path ref={setRef('arr1')} d="M108 70 C 170 20, 260 26, 318 98" opacity="0.5" />
               <path d="M302 92 L319 100 L315 81" opacity="0.5" />
               <g transform="translate(-40 0)">
                 <g ref={setRef('cloud')} opacity={oS} className="pipe__fade" style={{ transformOrigin: '420px 140px', transformBox: 'view-box' }}>
@@ -299,7 +298,6 @@ export default function EncryptionPipeline() {
                   <path d="M404 150 h30" opacity="0.6" />
                 </g>
               </g>
-              <path ref={setRef('arr2')} d="M352 182 C 330 262, 270 324, 166 352" opacity="0.5" />
               <path d="M184 340 L165 352 L183 364" opacity="0.5" />
               <g opacity={oB} className="pipe__fade">
                 <rect x="92" y="330" width="58" height="100" rx="14" />
@@ -319,7 +317,11 @@ export default function EncryptionPipeline() {
               <text ref={setRef('tB')} x="188" y="370" opacity={oB} className="pipe__fade" />
               <text x="188" y="396" opacity={oB} fontSize="21" fontWeight="500" fill="#cfc6e4" className="pipe__fade">{t('v2.pipeline.nowhere')}</text>
             </g>
-            <g ref={setRef('tok')} opacity="0" filter="url(#pl-rough)" fill="none" stroke="#FFB07A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+            <g fill="none" stroke="#eee8fa" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+              <path ref={setRef('arr1')} d="M108 70 C 170 20, 260 26, 318 98" opacity="0.5" />
+              <path ref={setRef('arr2')} d="M352 182 C 330 262, 270 324, 166 352" opacity="0.5" />
+            </g>
+            <g ref={setRef('tok')} opacity="0" fill="none" stroke="#FFB07A" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
               <rect x="-16" y="-11" width="32" height="22" rx="4" fill="rgba(255,176,122,0.12)" />
               <path d="M-16 -9 L0 3 L16 -9" />
             </g>

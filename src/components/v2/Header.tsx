@@ -28,6 +28,15 @@ export default function Header() {
   const cur = LANGUAGES.find(l => l.code === i18n.language) ?? LANGUAGES[0]
 
   useEffect(() => { setMenu(false); setLang(false) }, [pathname])
+  /* Open mobile menu: Escape or a tap outside closes it. */
+  const pillRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!menu) return
+    const off = (e: PointerEvent) => { if (pillRef.current && !pillRef.current.contains(e.target as Node)) setMenu(false) }
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenu(false) }
+    document.addEventListener('pointerdown', off); document.addEventListener('keydown', esc)
+    return () => { document.removeEventListener('pointerdown', off); document.removeEventListener('keydown', esc) }
+  }, [menu])
   useEffect(() => {
     if (!lang) return
     const off = (e: MouseEvent) => { if (langRef.current && !langRef.current.contains(e.target as Node)) setLang(false) }
@@ -40,7 +49,7 @@ export default function Header() {
 
   return (
     <header className="hdr">
-      <div className={`hdr__pill${menu ? ' is-open' : ''}`} data-glass>
+      <div ref={pillRef} className={`hdr__pill${menu ? ' is-open' : ''}`} data-glass>
         <nav className="hdr__bar" aria-label="Main">
           <Link to="/" className="hdr__brand" aria-label="Secretly — home">
             <img src="/site/appicon.webp" alt="" width={32} height={32} className="hdr__icon" />

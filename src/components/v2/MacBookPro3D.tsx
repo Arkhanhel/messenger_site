@@ -30,8 +30,9 @@ export default function MacBookPro3D({ label }: { label: string }) {
     const ro = new ResizeObserver(fit)
     ro.observe(el)
 
+    // Lite mode (phones, weak devices) shows the flat phones instead; no loop.
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) return () => ro.disconnect()
+    if (reduce || document.documentElement.classList.contains('lite')) return () => ro.disconnect()
 
     const cur = { x: 0, y: 0 }, tg = { x: 0, y: 0 }
     const onMove = (e: PointerEvent) => {
@@ -54,7 +55,7 @@ export default function MacBookPro3D({ label }: { label: string }) {
         cur.x += (tg.x - cur.x) * k; cur.y += (tg.y - cur.y) * k
         model.style.transform = `rotateX(${(-TILT + cur.x).toFixed(2)}deg) rotateY(${(ANGLE + cur.y).toFixed(2)}deg)`
       }
-      if (++fr % 2) return
+      if (++fr % 6) return
       const s = now / 1000
       const gx = 50 + Math.sin(s * 0.23) * 38 + cur.y * 4, gp = 50 + Math.sin(s * 0.23 + 1.3) * 42 + cur.y * 5
       el.style.setProperty('--gx', Math.max(0, Math.min(100, gx)).toFixed(1) + '%')

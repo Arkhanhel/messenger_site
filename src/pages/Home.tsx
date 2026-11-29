@@ -71,21 +71,15 @@ function TrustMarquee() {
   const { t } = useTranslation()
   const track = useRef<HTMLDivElement>(null)
   const items = t('trust.items', { returnObjects: true }) as string[]
+  /* CSS animation on the compositor (no per-frame JS); speed 40 px/s. */
   useEffect(() => {
     const el = track.current
     if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let x = 0, raf = 0, last = performance.now()
-    const tick = (now: number) => {
-      raf = requestAnimationFrame(tick)
-      const dt = Math.min(0.05, (now - last) / 1000); last = now
-      if (document.hidden) return
-      x -= dt * 40
-      const half = el.scrollWidth / 2
-      if (half && -x > half) x += half
-      el.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
+    const set = () => { const half = el.scrollWidth / 2; if (half) el.style.animationDuration = (half / 40).toFixed(1) + 's' }
+    set()
+    el.classList.add('is-running')
+    const ro = new ResizeObserver(set); ro.observe(el)
+    return () => ro.disconnect()
   }, [items])
   const list = [...items, ...items]
   return (
@@ -187,7 +181,21 @@ export default function Home() {
               <span>{proof[2]}</span>
             </div>
           </div>
+          {/* Desktop: live CSS-3D scene. Phones / lite mode: two flat phone
+              frames with the same screens — light enough for any phone GPU. */}
           <div className="hero__scene"><MacBookPro3D label={t('v2.home.deskAlt')} /></div>
+          <div className="hero__phones">
+            <Fit w={600} h={660}>
+              <div style={{ position: 'absolute', left: 300, top: 70, perspective: 1100 }}>
+                <div style={{ transform: 'rotateY(-24deg) rotateZ(5deg)', transformOrigin: '0 50%', filter: 'brightness(0.85)' }}>
+                  <SitePhone src="/site/m-profile.webp" w={250} alt="" />
+                </div>
+              </div>
+              <div style={{ position: 'absolute', left: 60, top: 14 }}>
+                <SitePhone src="/site/a-chats.webp" w={290} eager alt={t('v2.home.phoneAltHome')} />
+              </div>
+            </Fit>
+          </div>
         </div>
       </section>
 

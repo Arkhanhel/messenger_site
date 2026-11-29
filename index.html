@@ -11,6 +11,21 @@
     <!-- One dark theme (v2 design) -->
     <meta name="theme-color" content="#06040b" />
     <meta name="color-scheme" content="dark" />
+    <!-- Lite mode before first paint: phones, tablets, small windows and weak
+         devices get no WebGL scene, no glass refraction and no backdrop blur on
+         cards — the heavy effects are desktop-only. -->
+    <script>
+      (function () {
+        try {
+          var m = function (q) { return window.matchMedia && window.matchMedia(q).matches; };
+          var n = navigator, c = n.connection || {};
+          var lite = m('(hover: none)') || m('(pointer: coarse)') || window.innerWidth < 980 ||
+            (n.hardwareConcurrency && n.hardwareConcurrency <= 4) || (n.deviceMemory && n.deviceMemory <= 4) ||
+            c.saveData === true || m('(prefers-reduced-motion: reduce)');
+          if (lite) document.documentElement.classList.add('lite');
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
     <!-- Glyph only, black/white by the browser's colour scheme; PNGs above are the fallback -->

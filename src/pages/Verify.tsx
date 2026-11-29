@@ -324,11 +324,11 @@ export default function Verify() {
           </div>
           <p className="reveal" style={{ fontSize: '0.9rem', marginTop: 12 }}>
             Each release&rsquo;s exact source is tagged in the repository
-            (for example <code>v1.8.62-635</code>); <a href={VERIFY_MD}>docs/VERIFY.md</a>{' '}
-            maps every file to its tag. On 28 September 2026 this website serves
-            1.8.62 (635) for macOS and Windows; Google Play serves 1.8.61 (631)
-            until 1.8.62 (635) is through review; the App Store still serves
-            1.8.39 (588), with 1.8.62 (635) in TestFlight.
+            (for example <code>v1.8.68-690</code>); <a href={VERIFY_MD}>docs/VERIFY.md</a>{' '}
+            maps files to their tags. On 28 November 2026 this website serves
+            1.8.68 (690) for macOS and Windows; the App Store and Google Play
+            serve Secretly 1.9. The 1.9 store files are not in the table yet:
+            their checksums and source tag have not been published.
           </p>
 
           <h3 className="reveal" style={{ marginTop: 32 }}>
