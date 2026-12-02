@@ -30,6 +30,27 @@ const DEFINES = [
 
 const ARTEFACTS = [
   {
+    release: '1.9.2 (830)',
+    platform: 'macOS',
+    file: 'Secretly-1.9.2-830.dmg',
+    date: '2026-12-02',
+    sha: '0f0316119f998db245b5860c6140f61ab935e742ef44780943c6a8e2dfcb3008',
+  },
+  {
+    release: '1.9.2 (830)',
+    platform: 'Windows installer',
+    file: 'Secretly-Setup-1.9.2-830-x64.exe',
+    date: '2026-12-02',
+    sha: '4ceb82ea65edc395082e1ce710bf47abcd1ce48665a1f91422254bb9bc1fa61c',
+  },
+  {
+    release: '1.9.2 (830)',
+    platform: 'Windows',
+    file: 'Secretly-1.9.2-830-windows-x64.zip',
+    date: '2026-12-02',
+    sha: '1e91e80f3c8035b36d8b709881262568d918e434d9a5ffdf25dd40788907740b',
+  },
+  {
     release: '1.9.2 (828)',
     platform: 'macOS',
     file: 'Secretly-1.9.2-828.dmg',
