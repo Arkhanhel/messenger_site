@@ -309,7 +309,6 @@ const de = {
         items: [
           { n: 'Nachrichtenübersetzung', d: 'Empfangene Nachrichten auf dem Gerät mit Google ML Kit übersetzen — Ihr Text verlässt das Telefon nie.' },
           { n: 'Transkription von Sprachnachrichten', d: 'KI auf dem Gerät macht aus einer Sprachnachricht lesbaren Text; die Aufnahme verlässt Ihr Telefon nie.', p: true },
-          { n: 'Spracheingabe', d: 'Nachrichten per Sprache verfassen — mit der Spracherkennung Ihres Geräts (auf Android direkt auf dem Gerät).', p: true },
           { n: 'Geplante Nachrichten', d: 'Nachrichten vorausplanen und zum perfekten Zeitpunkt senden.' },
           { n: 'Favoriten & persönliche Notizen', d: 'Ein privater Chat mit sich selbst für Notizen, Links und Dateien.' },
         ],
@@ -386,7 +385,7 @@ const de = {
       next: 'Weiter',
       links: [
         { t: 'Sicherheit, die Sie prüfen können', d: 'Double Ratchet, offener Quellcode und ein öffentliches Bedrohungsmodell, das offen sagt, wovor es nicht schützt.', cta: 'So funktioniert es' },
-        { t: 'Alles, was Secretly kann', d: '54 Funktionen für Nachrichten, Anrufe, Privatsphäre, Gruppen, Geräte und Medien. Sicherheit ist immer kostenlos.', cta: 'Alle Funktionen' },
+        { t: 'Alles, was Secretly kann', d: '53 Funktionen für Nachrichten, Anrufe, Privatsphäre, Gruppen, Geräte und Medien. Sicherheit ist immer kostenlos.', cta: 'Alle Funktionen' },
         { t: 'Auf jedem Gerät', d: 'iPhone, iPad, Android, macOS und Windows. Den Computer per QR-Code verbinden.', cta: 'Herunterladen' },
       ],
       deskEyebrow: 'macOS · Windows',
@@ -400,7 +399,7 @@ const de = {
       title2: 'in ',
       title3: 'Secretly 1.9.',
       sub: 'Liquid Glass, ein neuer Startbildschirm, neu gedachte Nachrichten, Emoji, die den Bildschirm füllen, Profile in Bewegung und ein neu gestalteter Anrufbildschirm.',
-      availability: 'Secretly 1.9 ist ab sofort für iPhone, iPad und Android verfügbar. Die Apps für Mac und Windows erhalten 1.9 in Kürze.',
+      availability: 'Secretly 1.9 ist ab sofort für iPhone, iPad, Android, Mac und Windows verfügbar.',
       items: [
         { no: 'Design', t1: 'Ein neuer Look.', t2: 'Überall.', alt: 'Der neue Startbildschirm', lead: 'Liquid Glass, ein neuer Startbildschirm und ein Stil-Bildschirm mit Live-Vorschau.',
           items: [
@@ -481,7 +480,7 @@ const de = {
       title1: 'Secretly auf ',
       title2: 'jedem Gerät.',
       tabs: ['Chats', 'Gruppenanruf'],
-      captions: ['Chats, Räume und Kanäle nebeneinander in einem Fenster.', 'Gruppenanrufe mit Bildschirmfreigabe — kostenlos mit bis zu 8 Teilnehmenden, mit Premium bis zu 50.'],
+      captions: ['Chats und Räume nebeneinander in einem Fenster.', 'Gruppenanrufe mit Bildschirmfreigabe — kostenlos mit bis zu 8 Teilnehmenden, mit Premium bis zu 50.'],
       macAlt: 'Secretly für macOS',
       platforms: [
         { name: 'iPhone & iPad', store: 'App Store', note: 'Laden im App Store' },
@@ -511,7 +510,7 @@ const de = {
       freeList: ['Ende-zu-Ende-verschlüsselte Chats, Dateien und 1:1-Anrufe', 'App-Sperre, gesperrte persönliche Chats, Kontaktverifizierung', 'Gruppenanrufe mit bis zu 8 Teilnehmenden', 'Dateien bis 100 MB', 'Desktop-Apps auf bis zu 2 Computern', 'Verschlüsseltes und automatisches Backup'],
       premName: 'Premium',
       premTag: 'Power-Funktionen obendrauf.',
-      premList: ['Gruppenanrufe mit bis zu 50 Teilnehmenden', 'Dateien bis 1 GB', 'Transkription von Sprachnachrichten und Spracheingabe', 'Animierte Avatar-Rahmen, Profil-Cover, Emoji-Status', 'Chat-Hintergründe und Premium-Designs', 'Exklusive Sticker-Kollektionen'],
+      premList: ['Gruppenanrufe mit bis zu 50 Teilnehmenden', 'Dateien bis 1 GB', 'Transkription von Sprachnachrichten', 'Animierte Avatar-Rahmen, Profil-Cover, Emoji-Status', 'Chat-Hintergründe und Premium-Designs', 'Exklusive Sticker-Kollektionen'],
       teamsTitle: 'Secretly für Teams',
       pilot: 'Pilot',
       teamsBody: 'Ein Team-Tarif in der Pilotphase: Premium für jedes Mitglied; Admin-Konsole und Richtlinien in Entwicklung.',

@@ -83,7 +83,7 @@ export const SEO_BY_PATH: Record<string, SeoEntry> = {
   '/pricing': {
     title: 'Secretly Pricing — Free, Premium & Teams',
     description:
-      'Secretly is free for private, encrypted messaging. Upgrade to Premium for multi-device and larger groups, or Teams for organizations. Security is always free.',
+      'Secretly is free for private, encrypted messaging. Premium adds 1 GB files, larger group calls, voice-message transcription and customization; Teams is for organizations. Security is always free.',
   },
   '/teams': {
     title: 'Secretly for Teams — Secure Business Messaging',

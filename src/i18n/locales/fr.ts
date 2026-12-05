@@ -309,7 +309,6 @@ const fr = {
         items: [
           { n: 'Traduction des messages', d: 'Traduisez les messages reçus sur l’appareil avec Google ML Kit — votre texte ne quitte jamais le téléphone.' },
           { n: 'Transcription des messages vocaux', d: 'Une IA embarquée transforme un message vocal en texte lisible ; l’audio ne quitte jamais votre téléphone.', p: true },
-          { n: 'Dictée vocale', d: 'Rédigez vos messages à la voix grâce à la reconnaissance vocale de votre appareil (sur l’appareil sous Android).', p: true },
           { n: 'Messages programmés', d: 'Planifiez vos messages et envoyez-les au moment parfait.' },
           { n: 'Favoris et notes personnelles', d: 'Un chat privé avec vous-même pour vos notes, liens et fichiers.' },
         ],
@@ -386,7 +385,7 @@ const fr = {
       next: 'Suivant',
       links: [
         { t: 'Une sécurité vérifiable', d: 'Double Ratchet, code open source et un modèle de menaces public qui dit ce contre quoi il ne protège pas.', cta: 'Comment ça marche' },
-        { t: 'Tout ce que fait Secretly', d: '54 fonctionnalités : messagerie, appels, confidentialité, groupes, appareils et médias. La sécurité est toujours gratuite.', cta: 'Toutes les fonctionnalités' },
+        { t: 'Tout ce que fait Secretly', d: '53 fonctionnalités : messagerie, appels, confidentialité, groupes, appareils et médias. La sécurité est toujours gratuite.', cta: 'Toutes les fonctionnalités' },
         { t: 'Sur chaque appareil', d: 'iPhone, iPad, Android, macOS et Windows. Associez un ordinateur avec un code QR.', cta: 'Télécharger' },
       ],
       deskEyebrow: 'macOS · Windows',
@@ -400,7 +399,7 @@ const fr = {
       title2: 'de ',
       title3: 'Secretly 1.9.',
       sub: 'Verre liquide, nouvel écran d’accueil, messages repensés, emoji qui envahissent l’écran, profils animés et écran d’appel redessiné.',
-      availability: 'Secretly 1.9 est disponible dès maintenant sur iPhone, iPad et Android. Les apps Mac et Windows passeront bientôt à la 1.9.',
+      availability: 'Secretly 1.9 est disponible dès maintenant sur iPhone, iPad, Android, Mac et Windows.',
       items: [
         { no: 'Design', t1: 'Un nouveau look.', t2: 'Partout.', alt: 'Le nouvel écran d’accueil', lead: 'Verre liquide, nouvel écran d’accueil et écran Style avec aperçu en direct.',
           items: [
@@ -481,7 +480,7 @@ const fr = {
       title1: 'Secretly sur ',
       title2: 'chaque appareil.',
       tabs: ['Chats', 'Appel de groupe'],
-      captions: ['Chats, salons et canaux côte à côte, dans une seule fenêtre.', 'Appels de groupe avec partage d’écran — jusqu’à 8 participants en gratuit, jusqu’à 50 avec Premium.'],
+      captions: ['Chats et salons côte à côte, dans une seule fenêtre.', 'Appels de groupe avec partage d’écran — jusqu’à 8 participants en gratuit, jusqu’à 50 avec Premium.'],
       macAlt: 'Secretly pour macOS',
       platforms: [
         { name: 'iPhone et iPad', store: 'App Store', note: 'Télécharger dans l’App Store' },
@@ -511,7 +510,7 @@ const fr = {
       freeList: ['Chats, fichiers et appels individuels chiffrés de bout en bout', 'Verrouillage de l’app, chats personnels verrouillés, vérification des contacts', 'Appels de groupe jusqu’à 8 participants', 'Fichiers jusqu’à 100 Mo', 'Apps de bureau, jusqu’à 2 ordinateurs', 'Sauvegarde chiffrée et automatique'],
       premName: 'Premium',
       premTag: 'Des fonctions avancées en plus.',
-      premList: ['Appels de groupe jusqu’à 50 participants', 'Fichiers jusqu’à 1 Go', 'Transcription des messages vocaux et dictée vocale', 'Cadres d’avatar animés, couvertures de profil, statut emoji', 'Fonds d’écran de chat et thèmes Premium', 'Collections de stickers exclusives'],
+      premList: ['Appels de groupe jusqu’à 50 participants', 'Fichiers jusqu’à 1 Go', 'Transcription des messages vocaux', 'Cadres d’avatar animés, couvertures de profil, statut emoji', 'Fonds d’écran de chat et thèmes Premium', 'Collections de stickers exclusives'],
       teamsTitle: 'Secretly for Teams',
       pilot: 'Pilote',
       teamsBody: 'Une offre d’équipe en phase pilote : Premium pour chaque membre ; console d’administration et règles en développement.',

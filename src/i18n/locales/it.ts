@@ -309,7 +309,6 @@ const it = {
         items: [
           { n: 'Traduzione dei messaggi', d: 'Traduci i messaggi ricevuti direttamente sul dispositivo con Google ML Kit — il tuo testo non lascia mai il telefono.' },
           { n: 'Trascrizione dei messaggi vocali', d: 'L’IA sul dispositivo trasforma un messaggio vocale in testo leggibile; l’audio non lascia mai il telefono.', p: true },
-          { n: 'Dettatura vocale', d: 'Componi i messaggi a voce con il riconoscimento vocale del dispositivo (elaborato sul dispositivo su Android).', p: true },
           { n: 'Messaggi programmati', d: 'Pianifica i messaggi in anticipo e inviali al momento perfetto.' },
           { n: 'Preferiti e note personali', d: 'Una chat privata con te stesso per note, link e file.' },
         ],
@@ -386,7 +385,7 @@ const it = {
       next: 'Successivo',
       links: [
         { t: 'Una sicurezza che puoi verificare', d: 'Double Ratchet, codice open source e un modello delle minacce pubblico che elenca ciò da cui non protegge.', cta: 'Come funziona' },
-        { t: 'Tutto ciò che fa Secretly', d: '54 funzionalità tra messaggi, chiamate, privacy, gruppi, dispositivi e media. La sicurezza è sempre gratuita.', cta: 'Tutte le funzionalità' },
+        { t: 'Tutto ciò che fa Secretly', d: '53 funzionalità tra messaggi, chiamate, privacy, gruppi, dispositivi e media. La sicurezza è sempre gratuita.', cta: 'Tutte le funzionalità' },
         { t: 'Su ogni dispositivo', d: 'iPhone, iPad, Android, macOS e Windows. Collega un computer con un codice QR.', cta: 'Scarica' },
       ],
       deskEyebrow: 'macOS · Windows',
@@ -400,7 +399,7 @@ const it = {
       title2: 'di ',
       title3: 'Secretly 1.9.',
       sub: 'Vetro liquido, una nuova schermata principale, messaggi ripensati, emoji che riempiono lo schermo, profili in movimento e una schermata di chiamata ridisegnata.',
-      availability: 'Secretly 1.9 è già disponibile su iPhone, iPad e Android. Le app per Mac e Windows passeranno presto alla 1.9.',
+      availability: 'Secretly 1.9 è già disponibile su iPhone, iPad, Android, Mac e Windows.',
       items: [
         { no: 'Design', t1: 'Un nuovo look.', t2: 'Ovunque.', alt: 'La nuova schermata principale', lead: 'Vetro liquido, una nuova schermata principale e una schermata Stile con anteprima dal vivo.',
           items: [
@@ -481,7 +480,7 @@ const it = {
       title1: 'Secretly su ',
       title2: 'ogni dispositivo.',
       tabs: ['Chat', 'Chiamata di gruppo'],
-      captions: ['Chat, Stanze e canali affiancati, in un’unica finestra.', 'Chiamate di gruppo con condivisione dello schermo — fino a 8 partecipanti gratis, fino a 50 con Premium.'],
+      captions: ['Chat e Stanze affiancate, in un’unica finestra.', 'Chiamate di gruppo con condivisione dello schermo — fino a 8 partecipanti gratis, fino a 50 con Premium.'],
       macAlt: 'Secretly per macOS',
       platforms: [
         { name: 'iPhone e iPad', store: 'App Store', note: 'Scarica su App Store' },
@@ -511,7 +510,7 @@ const it = {
       freeList: ['Chat, file e chiamate individuali con crittografia end-to-end', 'Blocco dell’app, chat personali bloccate, verifica dei contatti', 'Chiamate di gruppo fino a 8 partecipanti', 'File fino a 100 MB', 'App desktop su un massimo di 2 computer', 'Backup crittografato e automatico'],
       premName: 'Premium',
       premTag: 'In più, le funzioni avanzate.',
-      premList: ['Chiamate di gruppo fino a 50 partecipanti', 'File fino a 1 GB', 'Trascrizione dei messaggi vocali e dettatura vocale', 'Cornici animate per l’avatar, copertine del profilo, stato emoji', 'Sfondi delle chat e temi Premium', 'Collezioni di sticker esclusive'],
+      premList: ['Chiamate di gruppo fino a 50 partecipanti', 'File fino a 1 GB', 'Trascrizione dei messaggi vocali', 'Cornici animate per l’avatar, copertine del profilo, stato emoji', 'Sfondi delle chat e temi Premium', 'Collezioni di sticker esclusive'],
       teamsTitle: 'Secretly for Teams',
       pilot: 'Pilota',
       teamsBody: 'Un piano per team in fase pilota: Premium per ogni membro; console di amministrazione e criteri in sviluppo.',

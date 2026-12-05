@@ -309,7 +309,6 @@ const pt = {
         items: [
           { n: 'Tradução de mensagens', d: 'Traduza mensagens recebidas no próprio dispositivo com o Google ML Kit — seu texto nunca sai do celular.' },
           { n: 'Transcrição de mensagens de voz', d: 'A IA no dispositivo transforma uma mensagem de voz em texto legível; o áudio nunca sai do seu celular.', p: true },
-          { n: 'Ditado por voz', d: 'Fale para escrever mensagens usando o reconhecimento de voz do seu dispositivo (processado no próprio aparelho, no Android).', p: true },
           { n: 'Mensagens agendadas', d: 'Programe mensagens com antecedência e envie no momento perfeito.' },
           { n: 'Favoritos e notas pessoais', d: 'Um chat privado com você mesmo para notas, links e arquivos.' },
         ],
@@ -386,7 +385,7 @@ const pt = {
       next: 'Próximo',
       links: [
         { t: 'Segurança que você pode verificar', d: 'Double Ratchet, código aberto e um modelo de ameaças público que lista o que ele não protege.', cta: 'Como funciona' },
-        { t: 'Tudo o que o Secretly faz', d: '54 recursos em mensagens, chamadas, privacidade, grupos, dispositivos e mídia. A segurança é sempre grátis.', cta: 'Todos os recursos' },
+        { t: 'Tudo o que o Secretly faz', d: '53 recursos em mensagens, chamadas, privacidade, grupos, dispositivos e mídia. A segurança é sempre grátis.', cta: 'Todos os recursos' },
         { t: 'Em todos os dispositivos', d: 'iPhone, iPad, Android, macOS e Windows. Vincule um computador com um QR code.', cta: 'Baixar' },
       ],
       deskEyebrow: 'macOS · Windows',
@@ -400,7 +399,7 @@ const pt = {
       title2: 'do ',
       title3: 'Secretly 1.9.',
       sub: 'Vidro líquido, uma nova tela inicial, mensagens repensadas, emojis que tomam a tela, perfis em movimento e uma tela de chamada redesenhada.',
-      availability: 'O Secretly 1.9 já está disponível para iPhone, iPad e Android. Os apps para Mac e Windows chegam à 1.9 em breve.',
+      availability: 'O Secretly 1.9 já está disponível para iPhone, iPad, Android, Mac e Windows.',
       items: [
         { no: 'Design', t1: 'Um novo visual.', t2: 'Em todo lugar.', alt: 'A nova tela inicial', lead: 'Vidro líquido, uma nova tela inicial e uma tela Estilo com prévia ao vivo.',
           items: [
@@ -481,7 +480,7 @@ const pt = {
       title1: 'Secretly em ',
       title2: 'todos os dispositivos.',
       tabs: ['Chats', 'Chamada em grupo'],
-      captions: ['Chats, Salas e canais lado a lado, em uma só janela.', 'Chamadas em grupo com compartilhamento de tela — até 8 participantes no plano grátis, até 50 no Premium.'],
+      captions: ['Chats e Salas lado a lado, em uma só janela.', 'Chamadas em grupo com compartilhamento de tela — até 8 participantes no plano grátis, até 50 no Premium.'],
       macAlt: 'Secretly para macOS',
       platforms: [
         { name: 'iPhone e iPad', store: 'App Store', note: 'Baixar na App Store' },
@@ -511,7 +510,7 @@ const pt = {
       freeList: ['Chats, arquivos e chamadas individuais com criptografia de ponta a ponta', 'Bloqueio do app, chats pessoais bloqueados, verificação de contatos', 'Chamadas em grupo com até 8 participantes', 'Arquivos de até 100 MB', 'Apps desktop em até 2 computadores', 'Backup criptografado e automático'],
       premName: 'Premium',
       premTag: 'Recursos avançados a mais.',
-      premList: ['Chamadas em grupo com até 50 participantes', 'Arquivos de até 1 GB', 'Transcrição de mensagens de voz e ditado por voz', 'Molduras animadas de avatar, capas de perfil, status com emoji', 'Papéis de parede do chat e temas Premium', 'Coleções exclusivas de figurinhas'],
+      premList: ['Chamadas em grupo com até 50 participantes', 'Arquivos de até 1 GB', 'Transcrição de mensagens de voz', 'Molduras animadas de avatar, capas de perfil, status com emoji', 'Papéis de parede do chat e temas Premium', 'Coleções exclusivas de figurinhas'],
       teamsTitle: 'Secretly for Teams',
       pilot: 'Piloto',
       teamsBody: 'Um plano para equipes em fase piloto: Premium para todos os membros; console de administração e políticas em desenvolvimento.',

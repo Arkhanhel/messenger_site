@@ -550,7 +550,6 @@ const en = {
         items: [
           { n: 'Message translation', d: 'Translate received messages on-device with Google ML Kit — your text never leaves the phone.' },
           { n: 'Voice-message transcription', d: 'On-device AI turns a voice message into readable text; the audio never leaves your phone.', p: true },
-          { n: 'Voice dictation', d: 'Speak to compose messages using your device’s speech recognizer (on-device on Android).', p: true },
           { n: 'Scheduled messages', d: 'Plan messages ahead and send them at the perfect time.' },
           { n: 'Favorites & personal notes', d: 'A private chat with yourself for notes, links and files.' },
         ],
@@ -627,7 +626,7 @@ const en = {
       next: 'Next',
       links: [
         { t: 'Security you can verify', d: 'Double Ratchet, open source code and a public threat model that lists what it does not protect.', cta: 'How it works' },
-        { t: 'Everything Secretly does', d: '54 features across messaging, calls, privacy, groups, devices and media. Security is always free.', cta: 'All features' },
+        { t: 'Everything Secretly does', d: '53 features across messaging, calls, privacy, groups, devices and media. Security is always free.', cta: 'All features' },
         { t: 'On every device', d: 'iPhone, iPad, Android, macOS and Windows. Link a computer with a QR code.', cta: 'Download' },
       ],
       deskEyebrow: 'macOS · Windows',
@@ -641,7 +640,7 @@ const en = {
       title2: 'in ',
       title3: 'Secretly 1.9.',
       sub: 'Liquid glass, a new home screen, rethought messages, emoji that fill the screen, profiles in motion and a redesigned call screen.',
-      availability: 'Secretly 1.9 is out now on iPhone, iPad and Android. The Mac and Windows apps move to 1.9 soon.',
+      availability: 'Secretly 1.9 is out now on iPhone, iPad, Android, Mac and Windows.',
       items: [
         { no: 'Design', t1: 'A new look.', t2: 'Everywhere.', alt: 'The new home screen', lead: 'Liquid glass, a new home screen and a Style screen with a live preview.',
           items: [
@@ -722,7 +721,7 @@ const en = {
       title1: 'Secretly on ',
       title2: 'every device.',
       tabs: ['Chats', 'Group call'],
-      captions: ['Chats, Rooms and channels side by side, in one window.', 'Group calls with screen sharing — up to 8 participants free, up to 50 on Premium.'],
+      captions: ['Chats and Rooms side by side, in one window.', 'Group calls with screen sharing — up to 8 participants free, up to 50 on Premium.'],
       macAlt: 'Secretly for macOS',
       platforms: [
         { name: 'iPhone & iPad', store: 'App Store', note: 'Download on the App Store' },
@@ -752,7 +751,7 @@ const en = {
       freeList: ['End-to-end encrypted chats, files and 1-to-1 calls', 'App lock, locked Personal chats, contact verification', 'Group calls up to 8 participants', 'Files up to 100 MB', 'Desktop apps on up to 2 computers', 'Encrypted and automatic backup'],
       premName: 'Premium',
       premTag: 'Power features on top.',
-      premList: ['Group calls up to 50 participants', 'Files up to 1 GB', 'Voice-message transcription and voice dictation', 'Animated avatar frames, profile covers, emoji status', 'Chat wallpapers and Premium themes', 'Exclusive sticker collections'],
+      premList: ['Group calls up to 50 participants', 'Files up to 1 GB', 'Voice-message transcription', 'Animated avatar frames, profile covers, emoji status', 'Chat wallpapers and Premium themes', 'Exclusive sticker collections'],
       teamsTitle: 'Secretly for Teams',
       pilot: 'Pilot',
       teamsBody: 'A team plan in pilot: Premium for every member; admin console and policies in development.',

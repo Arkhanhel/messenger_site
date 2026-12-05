@@ -309,7 +309,6 @@ const zh = {
         items: [
           { n: '消息翻译', d: '借助 Google ML Kit 在设备端翻译收到的消息——你的文字从不离开手机。' },
           { n: '语音消息转文字', d: '设备端 AI 将语音消息转为可读文字；音频从不离开你的手机。', p: true },
-          { n: '语音输入', d: '使用设备的语音识别器口述撰写消息（在 Android 上于设备端处理）。', p: true },
           { n: '定时消息', d: '提前安排消息，在最合适的时间发出。' },
           { n: '收藏与个人笔记', d: '一个与自己的私密聊天，用来存放笔记、链接和文件。' },
         ],
@@ -386,7 +385,7 @@ const zh = {
       next: '下一项',
       links: [
         { t: '可以验证的安全', d: 'Double Ratchet、开源代码，以及一份坦承自身防护边界的公开威胁模型。', cta: '了解原理' },
-        { t: 'Secretly 的全部功能', d: '54 项功能，涵盖消息、通话、隐私、群组、设备与媒体。安全始终免费。', cta: '全部功能' },
+        { t: 'Secretly 的全部功能', d: '53 项功能，涵盖消息、通话、隐私、群组、设备与媒体。安全始终免费。', cta: '全部功能' },
         { t: '适用于每台设备', d: 'iPhone、iPad、Android、macOS 和 Windows。扫描二维码即可关联电脑。', cta: '下载' },
       ],
       deskEyebrow: 'macOS · Windows',
@@ -400,7 +399,7 @@ const zh = {
       title2: '尽在 ',
       title3: 'Secretly 1.9。',
       sub: '液态玻璃、全新主屏幕、重新构想的消息、铺满屏幕的表情、动起来的个人资料，以及重新设计的通话界面。',
-      availability: 'Secretly 1.9 现已登陆 iPhone、iPad 和 Android。Mac 和 Windows 版即将升级至 1.9。',
+      availability: 'Secretly 1.9 现已登陆 iPhone、iPad、Android、Mac 和 Windows。',
       items: [
         { no: '设计', t1: '全新外观，', t2: '无处不在。', alt: '全新主屏幕', lead: '液态玻璃、全新主屏幕，以及可实时预览的“风格”界面。',
           items: [
@@ -481,7 +480,7 @@ const zh = {
       title1: 'Secretly，',
       title2: '适用于每台设备。',
       tabs: ['聊天', '群组通话'],
-      captions: ['聊天、房间和频道并排呈现，尽在一个窗口。', '支持屏幕共享的群组通话——免费版最多 8 人，Premium 最多 50 人。'],
+      captions: ['聊天和房间并排呈现，尽在一个窗口。', '支持屏幕共享的群组通话——免费版最多 8 人，Premium 最多 50 人。'],
       macAlt: 'macOS 版 Secretly',
       platforms: [
         { name: 'iPhone 与 iPad', store: 'App Store', note: '在 App Store 下载' },
@@ -511,7 +510,7 @@ const zh = {
       freeList: ['端对端加密的聊天、文件和一对一通话', '应用锁、加锁的个人聊天、联系人验证', '最多 8 人的群组通话', '最大 100 MB 的文件', '桌面应用，最多 2 台电脑', '加密备份与自动备份'],
       premName: 'Premium',
       premTag: '在此之上，更多进阶功能。',
-      premList: ['最多 50 人的群组通话', '最大 1 GB 的文件', '语音消息转文字与语音输入', '动态头像框、个人资料封面、表情状态', '聊天壁纸与 Premium 主题', '专属贴纸合集'],
+      premList: ['最多 50 人的群组通话', '最大 1 GB 的文件', '语音消息转文字', '动态头像框、个人资料封面、表情状态', '聊天壁纸与 Premium 主题', '专属贴纸合集'],
       teamsTitle: 'Secretly 团队版',
       pilot: '试点',
       teamsBody: '试点中的团队方案：每位成员享有 Premium；管理控制台与策略正在开发中。',

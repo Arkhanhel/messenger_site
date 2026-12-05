@@ -311,7 +311,6 @@ const es = {
         items: [
           { n: 'Traducción de mensajes', d: 'Traduce los mensajes recibidos en el propio dispositivo con Google ML Kit: tu texto nunca sale del teléfono.' },
           { n: 'Transcripción de mensajes de voz', d: 'Una IA en el dispositivo convierte un mensaje de voz en texto legible; el audio nunca sale de tu teléfono.', p: true },
-          { n: 'Dictado por voz', d: 'Escribe mensajes hablando, con el reconocimiento de voz de tu dispositivo (en el propio dispositivo en Android).', p: true },
           { n: 'Mensajes programados', d: 'Planifica mensajes y envíalos en el momento perfecto.' },
           { n: 'Favoritos y notas personales', d: 'Un chat privado contigo mismo para notas, enlaces y archivos.' },
         ],
@@ -388,7 +387,7 @@ const es = {
       next: 'Siguiente',
       links: [
         { t: 'Seguridad que puedes comprobar', d: 'Double Ratchet, código abierto y un modelo de amenazas público que detalla de qué no protege.', cta: 'Cómo funciona' },
-        { t: 'Todo lo que hace Secretly', d: '54 funciones de mensajería, llamadas, privacidad, grupos, dispositivos y multimedia. La seguridad siempre es gratis.', cta: 'Todas las funciones' },
+        { t: 'Todo lo que hace Secretly', d: '53 funciones de mensajería, llamadas, privacidad, grupos, dispositivos y multimedia. La seguridad siempre es gratis.', cta: 'Todas las funciones' },
         { t: 'En todos tus dispositivos', d: 'iPhone, iPad, Android, macOS y Windows. Vincula un ordenador con un código QR.', cta: 'Descargar' },
       ],
       deskEyebrow: 'macOS · Windows',
@@ -402,7 +401,7 @@ const es = {
       title2: 'de ',
       title3: 'Secretly 1.9.',
       sub: 'Cristal líquido, una nueva pantalla de inicio, mensajes repensados, emojis que llenan la pantalla, perfiles en movimiento y una pantalla de llamada rediseñada.',
-      availability: 'Secretly 1.9 ya está disponible en iPhone, iPad y Android. Las apps de Mac y Windows pasarán pronto a la 1.9.',
+      availability: 'Secretly 1.9 ya está disponible en iPhone, iPad, Android, Mac y Windows.',
       items: [
         { no: 'Diseño', t1: 'Un nuevo diseño.', t2: 'En todas partes.', alt: 'La nueva pantalla de inicio', lead: 'Cristal líquido, una nueva pantalla de inicio y una pantalla Estilo con vista previa en directo.',
           items: [
@@ -483,7 +482,7 @@ const es = {
       title1: 'Secretly en ',
       title2: 'todos tus dispositivos.',
       tabs: ['Chats', 'Llamada grupal'],
-      captions: ['Chats, salas y canales en paralelo, en una sola ventana.', 'Llamadas grupales con pantalla compartida: hasta 8 participantes gratis y hasta 50 con Premium.'],
+      captions: ['Chats y salas en paralelo, en una sola ventana.', 'Llamadas grupales con pantalla compartida: hasta 8 participantes gratis y hasta 50 con Premium.'],
       macAlt: 'Secretly para macOS',
       platforms: [
         { name: 'iPhone y iPad', store: 'App Store', note: 'Descárgalo en el App Store' },
@@ -513,7 +512,7 @@ const es = {
       freeList: ['Chats, archivos y llamadas individuales con cifrado de extremo a extremo', 'Bloqueo de la app, chats personales bloqueados y verificación de contactos', 'Llamadas grupales de hasta 8 participantes', 'Archivos de hasta 100 MB', 'Apps de escritorio en hasta 2 ordenadores', 'Copia de seguridad cifrada y automática'],
       premName: 'Premium',
       premTag: 'Funciones avanzadas, además.',
-      premList: ['Llamadas grupales de hasta 50 participantes', 'Archivos de hasta 1 GB', 'Transcripción de mensajes de voz y dictado por voz', 'Marcos de avatar animados, portadas de perfil y estado con emoji', 'Fondos de chat y temas Premium', 'Colecciones de stickers exclusivas'],
+      premList: ['Llamadas grupales de hasta 50 participantes', 'Archivos de hasta 1 GB', 'Transcripción de mensajes de voz', 'Marcos de avatar animados, portadas de perfil y estado con emoji', 'Fondos de chat y temas Premium', 'Colecciones de stickers exclusivas'],
       teamsTitle: 'Secretly for Teams',
       pilot: 'Piloto',
       teamsBody: 'Un plan para equipos en fase piloto: Premium para cada miembro; consola de administración y políticas en desarrollo.',

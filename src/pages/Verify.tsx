@@ -72,6 +72,20 @@ const ARTEFACTS = [
     sha: 'b3271e1533097cd8e578c14ecd59dd4dbc209b637d61c94513d7c40576001b58',
   },
   {
+    release: '1.9.2 (825)',
+    platform: 'Android',
+    file: 'secretly-production-1.9.2-825-store825.aab',
+    date: '2026-12-01',
+    sha: '030e7a5d8d682242c105db43c91e61eed08ceda6ccfec37f24dc91f853d24dae',
+  },
+  {
+    release: '1.9.2 (825)',
+    platform: 'iOS',
+    file: 'secretly-production-1.9.2-825-store825.ipa',
+    date: '2026-12-01',
+    sha: '9e98d8b8a45ef44132964805db7138aa600b2a3265e4d187708750aa1c62f86a',
+  },
+  {
     release: '1.8.68 (690)',
     platform: 'macOS',
     file: 'Secretly-1.8.68-690.dmg',
@@ -367,10 +381,11 @@ export default function Verify() {
           <p className="reveal" style={{ fontSize: '0.9rem', marginTop: 12 }}>
             Each release&rsquo;s exact source is tagged in the repository
             (for example <code>v1.8.68-690</code>); <a href={VERIFY_MD}>docs/VERIFY.md</a>{' '}
-            maps files to their tags. On 28 November 2026 this website serves
-            1.8.68 (690) for macOS and Windows; the App Store and Google Play
-            serve Secretly 1.9. The 1.9 store files are not in the table yet:
-            their checksums and source tag have not been published.
+            maps files to their tags. Since 2 December 2026 this website
+            serves 1.9.2 (830) for macOS and Windows; the phone packages of
+            1.9.2 (825) were handed to Apple and Google on 1 December 2026.
+            The 1.9.2 source tags (<code>v1.9.2-825</code>,{' '}
+            <code>v1.9.2-830</code>) are not published yet.
           </p>
 
           <h3 className="reveal" style={{ marginTop: 32 }}>
