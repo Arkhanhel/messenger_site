@@ -307,10 +307,10 @@ const es = {
         ],
       },
       {
-        label: 'IA y productividad', title: 'Conversaciones más inteligentes y rápidas.',
+        label: 'Productividad', title: 'Conversaciones más inteligentes y rápidas.',
         items: [
           { n: 'Traducción de mensajes', d: 'Traduce los mensajes recibidos en el propio dispositivo con Google ML Kit: tu texto nunca sale del teléfono.' },
-          { n: 'Transcripción de mensajes de voz', d: 'Una IA en el dispositivo convierte un mensaje de voz en texto legible; el audio nunca sale de tu teléfono.', p: true },
+          { n: 'Transcripción de mensajes de voz', d: 'El reconocimiento de voz en el dispositivo convierte un mensaje de voz en texto legible; el audio nunca sale de tu teléfono.', p: true },
           { n: 'Mensajes programados', d: 'Planifica mensajes y envíalos en el momento perfecto.' },
           { n: 'Favoritos y notas personales', d: 'Un chat privado contigo mismo para notas, enlaces y archivos.' },
         ],
@@ -533,6 +533,22 @@ const es = {
         privacy: 'Política de privacidad', terms: 'Términos de uso', dpa: 'DPA', childSafety: 'Protección infantil', deleteAccount: 'Eliminar cuenta',
       },
     },
+  },
+  companyInfo: {
+    title: 'Datos de la empresa',
+    intro: 'Secretly lo desarrolla y publica una empresa registrada en la Unión Europea.',
+    entity: 'Empresa',
+    regNo: 'Número de registro',
+    register: 'Registro',
+    registerVal: 'Registro de Empresas de la República de Letonia',
+    address: 'Domicilio social',
+    board: 'Consejo de administración',
+    boardNote: 'miembros del consejo, cada uno facultado para representar a la empresa por separado',
+    contacts: 'Contacto',
+    support: 'Soporte',
+    security: 'Informes de seguridad',
+    business: 'Negocios y alianzas',
+    legal: 'Solicitudes legales y de privacidad',
   },
 }
 export default es

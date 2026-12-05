@@ -435,7 +435,7 @@ export default function Terms() {
             <p>
               SIA Secretly (Reg. No. 40203722244)
               <br />
-              Pāvila Rožiša iela 1–13, Valmiera, LV-4201, Latvia
+              Pāvila Rozīša iela 1–13, Valmiera, LV-4201, Latvia
               <br />
               https://www.secretlyapp.com
             </p>

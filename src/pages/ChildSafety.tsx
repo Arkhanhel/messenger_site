@@ -58,7 +58,7 @@ export default function ChildSafety() {
             any form. You must not use Secretly to:
           </p>
           <ul>
-            <li>create, share, request, store or link to child sexual abuse material, including drawn, edited or AI-generated imagery;</li>
+            <li>create, share, request, store or link to child sexual abuse material, including drawn, edited or computer-generated imagery;</li>
             <li>groom a child, or contact a child for any sexual purpose;</li>
             <li>sexualise minors in text, images, audio, video, stickers, profile names or avatars;</li>
             <li>sextort, threaten or coerce a child, or trade in images of a child;</li>

@@ -323,7 +323,7 @@ const ru = {
       { label: 'Адресная книга остаётся на телефоне', secretly: true, signal: 'Поиск по хешам', threema: 'По желанию, хеши', session: true, telegram: 'Загрузка по желанию', whatsapp: 'Загрузка по желанию' },
 
       { label: 'Шифрование', header: true },
-      { label: 'Сквозное шифрование по умолчанию', secretly: true, signal: true, threema: true, session: 'Кроме сообществ', telegram: 'Только секретные чаты', whatsapp: 'Кроме ИИ и бизнес-чатов' },
+      { label: 'Сквозное шифрование по умолчанию', secretly: true, signal: true, threema: true, session: 'Кроме сообществ', telegram: 'Только секретные чаты', whatsapp: 'Кроме бизнес-чатов и чатов с ассистентом' },
       { label: 'Протокол', secretly: 'Double Ratchet (свой код)', signal: 'PQXDH + Triple Ratchet', threema: 'NaCl + Ibex', session: 'Session Protocol', telegram: 'MTProto 2.0', whatsapp: 'Signal Protocol' },
       { label: 'Прямая секретность', secretly: true, signal: true, threema: true, session: false, telegram: 'Только секретные чаты', whatsapp: true },
       { label: 'Сквозное шифрование звонков 1-на-1', secretly: true, signal: true, threema: true, session: 'Бета; виден IP', telegram: true, whatsapp: true },
@@ -339,7 +339,7 @@ const ru = {
       { label: 'Исчезающие сообщения', secretly: 'Только на ваших устройствах', signal: true, threema: 'Только на вашем устройстве', session: true, telegram: true, whatsapp: true },
       { label: 'Защита от скриншотов', secretly: 'Android; переключатель iOS', signal: 'Android, Win 11; размытие в iOS', threema: 'Android, по желанию', session: 'Только переключатель', telegram: 'Секретные чаты; Premium', whatsapp: 'Только «один просмотр»' },
 
-      { label: 'Сообщения и ИИ', header: true },
+      { label: 'Сообщения и продуктивность', header: true },
       { label: 'Видео-сообщения', secretly: true, signal: false, threema: false, session: false, telegram: true, whatsapp: true },
       { label: 'Папки чатов', secretly: true, signal: 'Android и десктоп', threema: false, session: false, telegram: true, whatsapp: true },
       { label: 'Отложенные сообщения', secretly: true, signal: 'Только Android', threema: false, session: false, telegram: true, whatsapp: false },
@@ -505,10 +505,10 @@ const ru = {
         ],
       },
       {
-        label: 'ИИ и продуктивность', title: 'Умнее и быстрее в переписке.',
+        label: 'Продуктивность', title: 'Умнее и быстрее в переписке.',
         items: [
           { n: 'Перевод сообщений', d: 'Перевод входящих сообщений на устройстве через Google ML Kit — ваш текст не покидает телефон.' },
-          { n: 'Транскрипция голосовых', d: 'ИИ на устройстве превращает голосовое в читаемый текст; аудио не покидает телефон.', p: true },
+          { n: 'Транскрипция голосовых', d: 'Распознавание речи на устройстве превращает голосовое в читаемый текст; аудио не покидает телефон.', p: true },
           { n: 'Запланированные сообщения', d: 'Планируйте сообщения заранее и отправляйте в нужный момент.' },
           { n: 'Избранное и заметки', d: 'Приватный чат с самим собой для заметок, ссылок и файлов.' },
         ],
@@ -731,6 +731,22 @@ const ru = {
         privacy: 'Политика конфиденциальности', terms: 'Условия использования', dpa: 'DPA', childSafety: 'Защита детей', deleteAccount: 'Удалить аккаунт',
       },
     },
+  },
+  companyInfo: {
+    title: 'Реквизиты компании',
+    intro: 'Secretly разрабатывает и выпускает компания, зарегистрированная в Европейском союзе.',
+    entity: 'Компания',
+    regNo: 'Регистрационный номер',
+    register: 'Реестр',
+    registerVal: 'Регистр предприятий Латвийской Республики',
+    address: 'Юридический адрес',
+    board: 'Правление',
+    boardNote: 'члены правления, каждый вправе представлять компанию самостоятельно',
+    contacts: 'Контакты',
+    support: 'Поддержка',
+    security: 'Сообщения об уязвимостях',
+    business: 'Сотрудничество и партнёрство',
+    legal: 'Юридические запросы и персональные данные',
   },
 }
 

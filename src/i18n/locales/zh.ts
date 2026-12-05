@@ -305,10 +305,10 @@ const zh = {
         ],
       },
       {
-        label: 'AI 与效率', title: '更聪明、更快速的对话。',
+        label: '效率', title: '更聪明、更快速的对话。',
         items: [
           { n: '消息翻译', d: '借助 Google ML Kit 在设备端翻译收到的消息——你的文字从不离开手机。' },
-          { n: '语音消息转文字', d: '设备端 AI 将语音消息转为可读文字；音频从不离开你的手机。', p: true },
+          { n: '语音消息转文字', d: '设备端语音识别将语音消息转为可读文字；音频从不离开你的手机。', p: true },
           { n: '定时消息', d: '提前安排消息，在最合适的时间发出。' },
           { n: '收藏与个人笔记', d: '一个与自己的私密聊天，用来存放笔记、链接和文件。' },
         ],
@@ -531,6 +531,22 @@ const zh = {
         privacy: '隐私政策', terms: '服务条款', dpa: 'DPA', childSafety: '儿童安全', deleteAccount: '删除账户',
       },
     },
+  },
+  companyInfo: {
+    title: '公司信息',
+    intro: 'Secretly 由一家在欧盟注册的公司开发和发布。',
+    entity: '公司',
+    regNo: '注册号',
+    register: '登记机关',
+    registerVal: '拉脱维亚共和国企业登记处',
+    address: '注册地址',
+    board: '董事会',
+    boardNote: '董事会成员，各自均可单独代表公司',
+    contacts: '联系方式',
+    support: '用户支持',
+    security: '安全漏洞报告',
+    business: '商务与合作',
+    legal: '法律与隐私请求',
   },
 }
 export default zh

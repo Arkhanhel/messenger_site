@@ -305,10 +305,10 @@ const de = {
         ],
       },
       {
-        label: 'KI & Produktivität', title: 'Klügere, schnellere Gespräche.',
+        label: 'Produktivität', title: 'Klügere, schnellere Gespräche.',
         items: [
           { n: 'Nachrichtenübersetzung', d: 'Empfangene Nachrichten auf dem Gerät mit Google ML Kit übersetzen — Ihr Text verlässt das Telefon nie.' },
-          { n: 'Transkription von Sprachnachrichten', d: 'KI auf dem Gerät macht aus einer Sprachnachricht lesbaren Text; die Aufnahme verlässt Ihr Telefon nie.', p: true },
+          { n: 'Transkription von Sprachnachrichten', d: 'Spracherkennung auf dem Gerät macht aus einer Sprachnachricht lesbaren Text; die Aufnahme verlässt Ihr Telefon nie.', p: true },
           { n: 'Geplante Nachrichten', d: 'Nachrichten vorausplanen und zum perfekten Zeitpunkt senden.' },
           { n: 'Favoriten & persönliche Notizen', d: 'Ein privater Chat mit sich selbst für Notizen, Links und Dateien.' },
         ],
@@ -531,6 +531,22 @@ const de = {
         privacy: 'Datenschutzrichtlinie', terms: 'Nutzungsbedingungen', dpa: 'AVV (DPA)', childSafety: 'Kinderschutz', deleteAccount: 'Konto löschen',
       },
     },
+  },
+  companyInfo: {
+    title: 'Unternehmensangaben',
+    intro: 'Secretly wird von einem in der Europäischen Union eingetragenen Unternehmen entwickelt und herausgegeben.',
+    entity: 'Unternehmen',
+    regNo: 'Registernummer',
+    register: 'Register',
+    registerVal: 'Unternehmensregister der Republik Lettland',
+    address: 'Anschrift',
+    board: 'Vorstand',
+    boardNote: 'Vorstandsmitglieder, jeweils einzeln vertretungsberechtigt',
+    contacts: 'Kontakt',
+    support: 'Support',
+    security: 'Sicherheitsmeldungen',
+    business: 'Geschäftliches und Partnerschaften',
+    legal: 'Rechtliche Anfragen und Datenschutz',
   },
 }
 export default de

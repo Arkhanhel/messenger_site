@@ -305,10 +305,10 @@ const pt = {
         ],
       },
       {
-        label: 'IA e produtividade', title: 'Conversas mais inteligentes e rápidas.',
+        label: 'Produtividade', title: 'Conversas mais inteligentes e rápidas.',
         items: [
           { n: 'Tradução de mensagens', d: 'Traduza mensagens recebidas no próprio dispositivo com o Google ML Kit — seu texto nunca sai do celular.' },
-          { n: 'Transcrição de mensagens de voz', d: 'A IA no dispositivo transforma uma mensagem de voz em texto legível; o áudio nunca sai do seu celular.', p: true },
+          { n: 'Transcrição de mensagens de voz', d: 'O reconhecimento de voz no dispositivo transforma uma mensagem de voz em texto legível; o áudio nunca sai do seu celular.', p: true },
           { n: 'Mensagens agendadas', d: 'Programe mensagens com antecedência e envie no momento perfeito.' },
           { n: 'Favoritos e notas pessoais', d: 'Um chat privado com você mesmo para notas, links e arquivos.' },
         ],
@@ -531,6 +531,22 @@ const pt = {
         privacy: 'Política de privacidade', terms: 'Termos de uso', dpa: 'DPA', childSafety: 'Segurança infantil', deleteAccount: 'Excluir conta',
       },
     },
+  },
+  companyInfo: {
+    title: 'Dados da empresa',
+    intro: 'O Secretly é desenvolvido e publicado por uma empresa registrada na União Europeia.',
+    entity: 'Empresa',
+    regNo: 'Número de registro',
+    register: 'Registro',
+    registerVal: 'Registro de Empresas da República da Letônia',
+    address: 'Endereço legal',
+    board: 'Conselho de administração',
+    boardNote: 'membros do conselho, cada um com poderes para representar a empresa isoladamente',
+    contacts: 'Contato',
+    support: 'Suporte',
+    security: 'Relatos de segurança',
+    business: 'Negócios e parcerias',
+    legal: 'Solicitações jurídicas e de privacidade',
   },
 }
 export default pt

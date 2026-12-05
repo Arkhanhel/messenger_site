@@ -163,7 +163,7 @@ async function faviconSvg(out) {
   })
 
   // Hero images → AVIF (new) + re-encoded smaller WebP (overwrite)
-  for (const name of ['Chat', 'ChatGPT']) {
+  for (const name of ['Chat']) {
     const fallback = `public/${name}-fallback.png`
     await sharp(fallback).avif({ quality: 55, effort: 4 }).toFile(`public/${name}.avif`)
     await sharp(fallback).webp({ quality: 72 }).toFile(`public/${name}.webp`)

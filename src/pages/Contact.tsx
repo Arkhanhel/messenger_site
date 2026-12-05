@@ -2,6 +2,7 @@ import { useState, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useReveal } from '../hooks/useReveal'
 import { SITE } from '../config'
+import CompanyDetails from '../components/CompanyDetails'
 
 interface Fields {
   name: string
@@ -263,6 +264,8 @@ export default function Contact() {
           </div>
         </div>
       </section>
+      <div className="divider" />
+      <CompanyDetails />
     </div>
   )
 }

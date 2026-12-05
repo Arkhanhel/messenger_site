@@ -77,7 +77,7 @@ export default function Privacy() {
 
             <h2>2. Data Controller and Contact Information</h2>
             <p><strong>Data Controller:</strong> Secretly</p>
-            <p><strong>Legal Name and Address:</strong> SIA Secretly, 1–13 Pavila Rozisa iela, Valmiera, Valmieras novads, LV-4201, Latvia (LV)</p>
+            <p><strong>Legal Name and Address:</strong> SIA Secretly (Reg. No. 40203722244), Pāvila Rozīša iela 1–13, Valmiera, Valmieras nov., LV-4201, Latvia</p>
             <p><strong>Contacts:</strong></p>
             <ul>
               <li>Technical Support: technical.support@secretlyapp.com</li>
@@ -147,10 +147,11 @@ export default function Privacy() {
               site health.
             </p>
 
-            <h3>3.8 AI and Speech Features</h3>
+            <h3>3.8 Translation and Speech Features</h3>
             <p>
-              Some optional features use machine-learning models. We do not operate our own AI
-              servers and we do not use your content to train any model.
+              Some optional features use language and speech models that run on your device. We
+              do not run our own servers for these features and we do not use your content to
+              train any model.
             </p>
             <ul>
               <li>
@@ -253,7 +254,7 @@ export default function Privacy() {
               <li>Push notification services (Apple APNs, Firebase Cloud Messaging)</li>
               <li>Audio/video providers (TURN/STUN/media relays)</li>
               <li>In-app purchase processing (Apple App Store, Google Play); and, for optional website donations only, payment providers such as Stripe or PayPal</li>
-              <li>On-device machine-learning model distribution (Google ML Kit translation models; the voice-transcription model host)</li>
+              <li>On-device translation and speech model distribution (Google ML Kit translation models; the voice-transcription model host)</li>
               <li>Device speech-recognition services (Apple, on iOS) — only if and when you use voice dictation</li>
               <li>GIF search (Giphy) — receives the search terms you type and your device&rsquo;s IP address when using the GIF picker; not linked to your Secretly ID</li>
               <li>Support and communication services (email, ticketing systems)</li>

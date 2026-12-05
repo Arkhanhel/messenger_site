@@ -364,7 +364,7 @@ const en = {
       { label: 'Address book stays on your phone', secretly: true, signal: 'Hashed lookup', threema: 'Optional, hashed', session: true, telegram: 'Opt-in upload', whatsapp: 'Opt-in upload' },
 
       { label: 'Encryption', header: true },
-      { label: 'End-to-end encrypted by default', secretly: true, signal: true, threema: true, session: 'Not Communities', telegram: 'Secret chats only', whatsapp: 'Not AI/business chats' },
+      { label: 'End-to-end encrypted by default', secretly: true, signal: true, threema: true, session: 'Not Communities', telegram: 'Secret chats only', whatsapp: 'Not business or assistant chats' },
       { label: 'Protocol', secretly: 'Double Ratchet (own code)', signal: 'PQXDH + Triple Ratchet', threema: 'NaCl + Ibex', session: 'Session Protocol', telegram: 'MTProto 2.0', whatsapp: 'Signal Protocol' },
       { label: 'Forward secrecy', secretly: true, signal: true, threema: true, session: false, telegram: 'Secret chats only', whatsapp: true },
       { label: 'One-to-one calls end-to-end', secretly: true, signal: true, threema: true, session: 'Beta; shows IP', telegram: true, whatsapp: true },
@@ -380,7 +380,7 @@ const en = {
       { label: 'Disappearing messages', secretly: 'Your devices only', signal: true, threema: 'Your device only', session: true, telegram: true, whatsapp: true },
       { label: 'Screenshot protection', secretly: 'Android; iOS switcher', signal: 'Android, Win 11; iOS blur', threema: 'Android opt-in', session: 'App switcher only', telegram: 'Secret chats; Premium', whatsapp: 'View-once only' },
 
-      { label: 'Messaging & AI', header: true },
+      { label: 'Messaging & productivity', header: true },
       { label: 'Video notes', secretly: true, signal: false, threema: false, session: false, telegram: true, whatsapp: true },
       { label: 'Chat folders', secretly: true, signal: 'Android & desktop', threema: false, session: false, telegram: true, whatsapp: true },
       { label: 'Scheduled messages', secretly: true, signal: 'Android only', threema: false, session: false, telegram: true, whatsapp: false },
@@ -546,10 +546,10 @@ const en = {
         ],
       },
       {
-        label: 'AI & Productivity', title: 'Smarter, faster conversations.',
+        label: 'Productivity', title: 'Smarter, faster conversations.',
         items: [
           { n: 'Message translation', d: 'Translate received messages on-device with Google ML Kit — your text never leaves the phone.' },
-          { n: 'Voice-message transcription', d: 'On-device AI turns a voice message into readable text; the audio never leaves your phone.', p: true },
+          { n: 'Voice-message transcription', d: 'On-device speech recognition turns a voice message into readable text; the audio never leaves your phone.', p: true },
           { n: 'Scheduled messages', d: 'Plan messages ahead and send them at the perfect time.' },
           { n: 'Favorites & personal notes', d: 'A private chat with yourself for notes, links and files.' },
         ],
@@ -772,6 +772,22 @@ const en = {
         privacy: 'Privacy Policy', terms: 'Terms of Service', dpa: 'DPA', childSafety: 'Child safety', deleteAccount: 'Delete account',
       },
     },
+  },
+  companyInfo: {
+    title: 'Company details',
+    intro: 'Secretly is developed and published by a company registered in the European Union.',
+    entity: 'Company',
+    regNo: 'Registration No.',
+    register: 'Register',
+    registerVal: 'Register of Enterprises of the Republic of Latvia',
+    address: 'Legal address',
+    board: 'Management board',
+    boardNote: 'Members of the Board, each entitled to represent the company separately',
+    contacts: 'Contacts',
+    support: 'Support',
+    security: 'Security reports',
+    business: 'Business and partnerships',
+    legal: 'Legal and privacy requests',
   },
 }
 

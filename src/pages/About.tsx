@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { useReveal } from '../hooks/useReveal'
+import CompanyDetails from '../components/CompanyDetails'
 
 export default function About() {
   const ref = useReveal()
@@ -54,6 +55,9 @@ export default function About() {
           </div>
         </div>
       </section>
+      <div className="divider" />
+
+      <CompanyDetails />
       <div className="divider" />
 
       {/* Values / stats */}
